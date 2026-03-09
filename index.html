@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Autobon Express</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touchControls">
+        <div class="touch-tricks-row">
+            <button class="touch-btn touch-trick" data-key="Digit1"><span>NO<br>HAND</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit2"><span>TAIL<br>WHIP</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit3"><span>SUPER<br>MAN</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit4"><span>NAC<br>NAC</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit5"><span>CAN<br>CAN</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit6"><span>KISS<br>DEATH</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit7"><span>HEEL<br>CLICK</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit8"><span>LAZY<br>BOY</span></button>
+            <button class="touch-btn touch-trick" data-key="Digit9"><span>INDIAN<br>AIR</span></button>
+        </div>
+        <div class="touch-main-row">
+            <div class="touch-left">
+                <button class="touch-btn touch-brake" data-key="KeyA">&#x25C0;<br><span>BRAKE</span></button>
+                <button class="touch-btn touch-gas" data-key="KeyD">&#x25B6;<br><span>GAS</span></button>
+            </div>
+            <div class="touch-center">
+                <button class="touch-btn touch-honk" data-key="KeyH">&#x1F4E2;<br><span>HONK</span></button>
+                <button class="touch-btn touch-restart" data-key="KeyR">&#x21BB;<br><span>RESET</span></button>
+            </div>
+            <div class="touch-right">
+                <button class="touch-btn touch-jump" data-key="Space">&#x25B2;<br><span>JUMP</span></button>
+                <div class="touch-rotate">
+                    <button class="touch-btn touch-tilt-up" data-key="KeyW">&#x21BB;</button>
+                    <button class="touch-btn touch-tilt-down" data-key="KeyS">&#x21BA;</button>
+                </div>
+                <button class="touch-btn touch-shoot" data-key="KeyF">&#x2316;<br><span>FIRE</span></button>
+            </div>
+        </div>
+    </div>
+
+    <button id="menuBtn" class="hidden">Menu</button>
+    <button id="muteBtn" class="mute-btn" title="Toggle Sound">Sound: ON</button>
+    <button id="fullscreenBtn" class="fullscreen-btn" title="Toggle Fullscreen">&#x26F6; Fullscreen</button>
+    <div id="startOverlay">
+        <h1>Autobon Express</h1>
+        <div class="controls-hint">
+            <p>WASD + Space to ride & trick | F = Shoot | H = Honk | Q = Car Ability | 1-9 = Tricks | V = Camera | R = Restart | Esc = Menu</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="tab-vehicles">Vehicles</button>
+            <button class="tab-btn" data-tab="tab-weapons">Weapons</button>
+            <button class="tab-btn" data-tab="tab-time">Time & Weather</button>
+            <button class="tab-btn" data-tab="tab-maps">Maps</button>
+            <button class="tab-btn" data-tab="tab-style">Style</button>
+            <button class="tab-btn" data-tab="tab-wheels">Wheels</button>
+            <button class="tab-btn" data-tab="tab-bestiary">Bestiary</button>
+        </div>
+
+        <!-- ============ VEHICLES TAB ============ -->
+        <div id="tab-vehicles" class="tab-panel active">
+            <p class="section-label">Motorcycles</p>
+            <div class="bike-select">
+                <button class="bike-btn selected" data-bike="ninja400">
+                    <span class="bike-swatch" style="background:#66CC33"></span>
+                    <span class="bike-name">Ninja 400</span>
+                    <span class="bike-stat">175 MPH</span>
+                    <span class="bike-desc">Balanced all-rounder (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="zx6r">
+                    <span class="bike-swatch" style="background:#33AAFF"></span>
+                    <span class="bike-name">ZX-6R</span>
+                    <span class="bike-stat">225 MPH</span>
+                    <span class="bike-desc">Fast supersport (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="hayabusa">
+                    <span class="bike-swatch" style="background:#CC3333"></span>
+                    <span class="bike-name">Hayabusa</span>
+                    <span class="bike-stat">275 MPH</span>
+                    <span class="bike-desc">Top speed king (4hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="grom">
+                    <span class="bike-swatch" style="background:#FFAA00"></span>
+                    <span class="bike-name">Grom</span>
+                    <span class="bike-stat">112 MPH</span>
+                    <span class="bike-desc">Light & nimble trick machine (2hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="rocket">
+                    <span class="bike-swatch" style="background:#AA44FF"></span>
+                    <span class="bike-name">Rocket</span>
+                    <span class="bike-stat">&infin; MPH</span>
+                    <span class="bike-desc">No speed limit, slow acceleration (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="superrocket">
+                    <span class="bike-swatch" style="background:#FF44FF"></span>
+                    <span class="bike-name">Super Rocket</span>
+                    <span class="bike-stat">&infin; MPH</span>
+                    <span class="bike-desc">Infinite speed, insane acceleration (2hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="ducati">
+                    <span class="bike-swatch" style="background:#DD2222"></span>
+                    <span class="bike-name">Ducati V4</span>
+                    <span class="bike-stat">250 MPH</span>
+                    <span class="bike-desc">Explosive acceleration (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="cruiser">
+                    <span class="bike-swatch" style="background:#CC8844"></span>
+                    <span class="bike-name">Cruiser</span>
+                    <span class="bike-stat">137 MPH</span>
+                    <span class="bike-desc">Heavy & slow, hard mode (5hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="electric">
+                    <span class="bike-swatch" style="background:#00DDAA"></span>
+                    <span class="bike-name">E-Bike</span>
+                    <span class="bike-stat">200 MPH</span>
+                    <span class="bike-desc">Instant torque at any speed (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="surron">
+                    <span class="bike-swatch" style="background:#33BB33"></span>
+                    <span class="bike-name">Sur-Ron X</span>
+                    <span class="bike-stat">100 MPH</span>
+                    <span class="bike-desc">Sur-Ron Light Bee X, dirt e-moto (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="talaria">
+                    <span class="bike-swatch" style="background:#FF4400"></span>
+                    <span class="bike-name">Talaria Sting</span>
+                    <span class="bike-stat">94 MPH</span>
+                    <span class="bike-desc">Talaria Sting R, agile e-moto (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="cake">
+                    <span class="bike-swatch" style="background:#FF8844"></span>
+                    <span class="bike-name">CAKE Kalk</span>
+                    <span class="bike-stat">88 MPH</span>
+                    <span class="bike-desc">CAKE Kalk OR, Swedish e-dirt (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="zerods">
+                    <span class="bike-swatch" style="background:#0088CC"></span>
+                    <span class="bike-name">Zero DS</span>
+                    <span class="bike-stat">175 MPH</span>
+                    <span class="bike-desc">Zero DS, dual-sport electric (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="zerosr">
+                    <span class="bike-swatch" style="background:#222222"></span>
+                    <span class="bike-name">Zero SR/F</span>
+                    <span class="bike-stat">225 MPH</span>
+                    <span class="bike-desc">Zero SR/F, premium e-sportbike (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="energica">
+                    <span class="bike-swatch" style="background:#BB0000"></span>
+                    <span class="bike-name">Energica Ego</span>
+                    <span class="bike-stat">250 MPH</span>
+                    <span class="bike-desc">Energica Ego, Italian e-superbike (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="livewire">
+                    <span class="bike-swatch" style="background:#FF6600"></span>
+                    <span class="bike-name">LiveWire One</span>
+                    <span class="bike-stat">200 MPH</span>
+                    <span class="bike-desc">Harley LiveWire, electric cruiser (5hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="dirtbike">
+                    <span class="bike-swatch" style="background:#CC6600"></span>
+                    <span class="bike-name">Dirt Bike</span>
+                    <span class="bike-stat">94 MPH</span>
+                    <span class="bike-desc">Off-road agile (4hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="caferacer">
+                    <span class="bike-swatch" style="background:#222222"></span>
+                    <span class="bike-name">Cafe Racer</span>
+                    <span class="bike-stat">112 MPH</span>
+                    <span class="bike-desc">Classic style, quick (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="sporttourer">
+                    <span class="bike-swatch" style="background:#004488"></span>
+                    <span class="bike-name">Sport Tourer</span>
+                    <span class="bike-stat">106 MPH</span>
+                    <span class="bike-desc">Comfortable cruiser (4hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="scrambler">
+                    <span class="bike-swatch" style="background:#888844"></span>
+                    <span class="bike-name">Scrambler</span>
+                    <span class="bike-stat">100 MPH</span>
+                    <span class="bike-desc">Rugged adventurer (4hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="bobber">
+                    <span class="bike-swatch" style="background:#111111"></span>
+                    <span class="bike-name">Bobber</span>
+                    <span class="bike-stat">125 MPH</span>
+                    <span class="bike-desc">Stripped-down classic (4hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="supermoto">
+                    <span class="bike-swatch" style="background:#FF6600"></span>
+                    <span class="bike-name">Supermoto</span>
+                    <span class="bike-stat">106 MPH</span>
+                    <span class="bike-desc">Street meets dirt (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="chopper">
+                    <span class="bike-swatch" style="background:#880088"></span>
+                    <span class="bike-name">Chopper</span>
+                    <span class="bike-stat">119 MPH</span>
+                    <span class="bike-desc">Long fork custom (5hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="trials">
+                    <span class="bike-swatch" style="background:#FF4444"></span>
+                    <span class="bike-name">Trials</span>
+                    <span class="bike-stat">75 MPH</span>
+                    <span class="bike-desc">Ultra-light trick bike (2hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="goldwing">
+                    <span class="bike-swatch" style="background:#FFD700"></span>
+                    <span class="bike-name">Gold Wing</span>
+                    <span class="bike-stat">150 MPH</span>
+                    <span class="bike-desc">Luxury touring tank (5hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="r1">
+                    <span class="bike-swatch" style="background:#0044CC"></span>
+                    <span class="bike-name">YZF-R1</span>
+                    <span class="bike-stat">250 MPH</span>
+                    <span class="bike-desc">Track-day supersport (4hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="ktmduke">
+                    <span class="bike-swatch" style="background:#FF5500"></span>
+                    <span class="bike-name">KTM Duke</span>
+                    <span class="bike-stat">162 MPH</span>
+                    <span class="bike-desc">Aggressive naked bike (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="vespa">
+                    <span class="bike-swatch" style="background:#88CCAA"></span>
+                    <span class="bike-name">Vespa</span>
+                    <span class="bike-stat">75 MPH</span>
+                    <span class="bike-desc">Cute scooter, easy mode (2hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="panigale">
+                    <span class="bike-swatch" style="background:#CC0000"></span>
+                    <span class="bike-name">Panigale V4</span>
+                    <span class="bike-stat">262 MPH</span>
+                    <span class="bike-desc">Italian superbike (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="africa">
+                    <span class="bike-swatch" style="background:#DD4422"></span>
+                    <span class="bike-name">Africa Twin</span>
+                    <span class="bike-stat">125 MPH</span>
+                    <span class="bike-desc">Adventure explorer (5hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="mt09">
+                    <span class="bike-swatch" style="background:#555577"></span>
+                    <span class="bike-name">MT-09</span>
+                    <span class="bike-stat">187 MPH</span>
+                    <span class="bike-desc">Triple-cylinder torque (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="ninja300">
+                    <span class="bike-swatch" style="background:#44BB44"></span>
+                    <span class="bike-name">Ninja 300</span>
+                    <span class="bike-stat">137 MPH</span>
+                    <span class="bike-desc">Beginner friendly (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="monster">
+                    <span class="bike-swatch" style="background:#EE2222"></span>
+                    <span class="bike-name">Monster 821</span>
+                    <span class="bike-stat">200 MPH</span>
+                    <span class="bike-desc">Italian muscle naked (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="fireblade">
+                    <span class="bike-swatch" style="background:#DD0000"></span>
+                    <span class="bike-name">Fireblade</span>
+                    <span class="bike-stat">237 MPH</span>
+                    <span class="bike-desc">Honda superbike legend (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="streetfighter">
+                    <span class="bike-swatch" style="background:#22DD22"></span>
+                    <span class="bike-name">Streetfighter</span>
+                    <span class="bike-stat">212 MPH</span>
+                    <span class="bike-desc">Aggressive city racer (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="turbo">
+                    <span class="bike-swatch" style="background:#AAAACC"></span>
+                    <span class="bike-name">Turbo Busa</span>
+                    <span class="bike-stat">312 MPH</span>
+                    <span class="bike-desc">Turbocharged top speed monster (4hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="minibike">
+                    <span class="bike-swatch" style="background:#FF88CC"></span>
+                    <span class="bike-name">Mini Bike</span>
+                    <span class="bike-stat">62 MPH</span>
+                    <span class="bike-desc">Tiny and hilarious (2hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="stealth">
+                    <span class="bike-swatch" style="background:#1a1a1a"></span>
+                    <span class="bike-name">Stealth</span>
+                    <span class="bike-stat">225 MPH</span>
+                    <span class="bike-desc">Dark and silent (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="neon">
+                    <span class="bike-swatch" style="background:#00FF88"></span>
+                    <span class="bike-name">Neon Racer</span>
+                    <span class="bike-stat">200 MPH</span>
+                    <span class="bike-desc">Cyberpunk speed (3hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="omegarocket">
+                    <span class="bike-swatch" style="background:#FF0000"></span>
+                    <span class="bike-name">Omega Rocket</span>
+                    <span class="bike-stat">&infin; MPH</span>
+                    <span class="bike-desc">x10000 power. Pure insanity. (1hp)</span>
+                </button>
+                <button class="bike-btn" data-bike="hopper">
+                    <span class="bike-swatch" style="background:#00FF88"></span>
+                    <span class="bike-name">Hopper</span>
+                    <span class="bike-stat">100 MPH</span>
+                    <span class="bike-desc">Spring-loaded. Massive jumps. (2hp)</span>
+                </button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Cars <span style="opacity:0.4; font-size:0.7rem; text-transform:none">(no tricks or jumping)</span></p>
+            <div class="car-select">
+                <button class="car-btn" data-car="sedan">
+                    <span class="bike-swatch" style="background:#3366CC"></span>
+                    <span class="bike-name">Sedan</span>
+                    <span class="bike-stat">100 MPH</span>
+                    <span class="bike-desc">Standard family car (5hp)</span>
+                </button>
+                <button class="car-btn" data-car="sportscar">
+                    <span class="bike-swatch" style="background:#FF2222"></span>
+                    <span class="bike-name">Sports Car</span>
+                    <span class="bike-stat">175 MPH</span>
+                    <span class="bike-desc">Fast and sleek (4hp)</span>
+                </button>
+                <button class="car-btn" data-car="pickup">
+                    <span class="bike-swatch" style="background:#555555"></span>
+                    <span class="bike-name">Pickup Truck</span>
+                    <span class="bike-stat">87 MPH</span>
+                    <span class="bike-desc">Big and tough (6hp)</span>
+                </button>
+                <button class="car-btn" data-car="suv">
+                    <span class="bike-swatch" style="background:#228833"></span>
+                    <span class="bike-name">SUV</span>
+                    <span class="bike-stat">112 MPH</span>
+                    <span class="bike-desc">Family adventure (7hp)</span>
+                </button>
+                <button class="car-btn" data-car="muscle">
+                    <span class="bike-swatch" style="background:#FF6600"></span>
+                    <span class="bike-name">Muscle Car</span>
+                    <span class="bike-stat">150 MPH</span>
+                    <span class="bike-desc">Raw American power (5hp)</span>
+                </button>
+                <button class="car-btn" data-car="supercar">
+                    <span class="bike-swatch" style="background:#FFCC00"></span>
+                    <span class="bike-name">Supercar</span>
+                    <span class="bike-stat">250 MPH</span>
+                    <span class="bike-desc">Exotic hypercar (4hp)</span>
+                </button>
+                <button class="car-btn" data-car="minivan">
+                    <span class="bike-swatch" style="background:#8899AA"></span>
+                    <span class="bike-name">Minivan</span>
+                    <span class="bike-stat">81 MPH</span>
+                    <span class="bike-desc">Soccer mom special (6hp)</span>
+                </button>
+                <button class="car-btn" data-car="buggy">
+                    <span class="bike-swatch" style="background:#DDAA33"></span>
+                    <span class="bike-name">Dune Buggy</span>
+                    <span class="bike-stat">75 MPH</span>
+                    <span class="bike-desc">Off-road lightweight (4hp)</span>
+                </button>
+                <button class="car-btn" data-car="truck">
+                    <span class="bike-swatch" style="background:#884422"></span>
+                    <span class="bike-name">Big Rig</span>
+                    <span class="bike-stat">75 MPH</span>
+                    <span class="bike-desc">Massive 18-wheeler (8hp)</span>
+                </button>
+                <button class="car-btn" data-car="taxi">
+                    <span class="bike-swatch" style="background:#FFCC00"></span>
+                    <span class="bike-name">Taxi</span>
+                    <span class="bike-stat">94 MPH</span>
+                    <span class="bike-desc">NYC yellow cab (5hp)</span>
+                </button>
+                <button class="car-btn" data-car="police">
+                    <span class="bike-swatch" style="background:#111111"></span>
+                    <span class="bike-name">Police Car</span>
+                    <span class="bike-stat">137 MPH</span>
+                    <span class="bike-desc">Pursuit interceptor (6hp)</span>
+                </button>
+                <button class="car-btn" data-car="ambulance">
+                    <span class="bike-swatch" style="background:#FFFFFF"></span>
+                    <span class="bike-name">Ambulance</span>
+                    <span class="bike-stat">100 MPH</span>
+                    <span class="bike-desc">Emergency vehicle (6hp)</span>
+                </button>
+                <button class="car-btn" data-car="icecream">
+                    <span class="bike-swatch" style="background:#FFAACC"></span>
+                    <span class="bike-name">Ice Cream Truck</span>
+                    <span class="bike-stat">62 MPH</span>
+                    <span class="bike-desc">Plays a jingle! (5hp)</span>
+                </button>
+                <button class="car-btn" data-car="monstertruck">
+                    <span class="bike-swatch" style="background:#44AA22"></span>
+                    <span class="bike-name">Monster Truck</span>
+                    <span class="bike-stat">87 MPH</span>
+                    <span class="bike-desc">Massive wheels, huge power (8hp)</span>
+                </button>
+                <button class="car-btn" data-car="limo">
+                    <span class="bike-swatch" style="background:#111111"></span>
+                    <span class="bike-name">Limousine</span>
+                    <span class="bike-stat">87 MPH</span>
+                    <span class="bike-desc">VIP stretch limo (6hp)</span>
+                </button>
+                <button class="car-btn" data-car="convertible">
+                    <span class="bike-swatch" style="background:#DD4488"></span>
+                    <span class="bike-name">Convertible</span>
+                    <span class="bike-stat">125 MPH</span>
+                    <span class="bike-desc">Top down cruiser (3hp)</span>
+                </button>
+                <button class="car-btn" data-car="racecar">
+                    <span class="bike-swatch" style="background:#CC0000"></span>
+                    <span class="bike-name">Race Car</span>
+                    <span class="bike-stat">275 MPH</span>
+                    <span class="bike-desc">Built for the track. Speed is everything. (3hp)</span>
+                </button>
+                <button class="car-btn" data-car="jeep">
+                    <span class="bike-swatch" style="background:#556B2F"></span>
+                    <span class="bike-name">Jeep Wrangler</span>
+                    <span class="bike-stat">125 MPH</span>
+                    <span class="bike-desc">Go anywhere. Do anything. (8hp)</span>
+                </button>
+                <button class="car-btn" data-car="van">
+                    <span class="bike-swatch" style="background:#F0F0F0"></span>
+                    <span class="bike-name">Cargo Van</span>
+                    <span class="bike-stat">100 MPH</span>
+                    <span class="bike-desc">Hauls everything. Thrills nothing. (6hp)</span>
+                </button>
+                <button class="car-btn" data-car="hatchback">
+                    <span class="bike-swatch" style="background:#4A90D9"></span>
+                    <span class="bike-name">Hatchback</span>
+                    <span class="bike-stat">137 MPH</span>
+                    <span class="bike-desc">Compact and zippy. (4hp)</span>
+                </button>
+                <button class="car-btn" data-car="coupe">
+                    <span class="bike-swatch" style="background:#C0C0C0"></span>
+                    <span class="bike-name">Sports Coupe</span>
+                    <span class="bike-stat">225 MPH</span>
+                    <span class="bike-desc">Sleek lines and serious speed. (4hp)</span>
+                </button>
+                <button class="car-btn" data-car="roadster">
+                    <span class="bike-swatch" style="background:#E00000"></span>
+                    <span class="bike-name">Roadster</span>
+                    <span class="bike-stat">212 MPH</span>
+                    <span class="bike-desc">Top down. Wind in your hair. (3hp)</span>
+                </button>
+                <button class="car-btn" data-car="suv2">
+                    <span class="bike-swatch" style="background:#1A1A1A"></span>
+                    <span class="bike-name">Luxury SUV</span>
+                    <span class="bike-stat">150 MPH</span>
+                    <span class="bike-desc">First class comfort meets road presence. (7hp)</span>
+                </button>
+                <button class="car-btn" data-car="wagon">
+                    <span class="bike-swatch" style="background:#8B5E3C"></span>
+                    <span class="bike-name">Station Wagon</span>
+                    <span class="bike-stat">125 MPH</span>
+                    <span class="bike-desc">Family hauler with retro charm. (5hp)</span>
+                </button>
+                <button class="car-btn" data-car="tractor">
+                    <span class="bike-swatch" style="background:#2E7D32"></span>
+                    <span class="bike-name">Farm Tractor</span>
+                    <span class="bike-stat">50 MPH</span>
+                    <span class="bike-desc">Slow and steady. Plows through anything. (10hp)</span>
+                </button>
+                <button class="car-btn" data-car="golfcart">
+                    <span class="bike-swatch" style="background:#F5F5F5"></span>
+                    <span class="bike-name">Golf Cart</span>
+                    <span class="bike-stat">37 MPH</span>
+                    <span class="bike-desc">Fore! Not built for the fast lane. (2hp)</span>
+                </button>
+                <button class="car-btn" data-car="f1car">
+                    <span class="bike-swatch" style="background:#D50000"></span>
+                    <span class="bike-name">F1 Race Car</span>
+                    <span class="bike-stat">312 MPH</span>
+                    <span class="bike-desc">Peak engineering. Unmatched on the grid. (3hp)</span>
+                </button>
+                <button class="car-btn" data-car="driftcar">
+                    <span class="bike-swatch" style="background:#FF6D00"></span>
+                    <span class="bike-name">Drift Car</span>
+                    <span class="bike-stat">200 MPH</span>
+                    <span class="bike-desc">Sideways is the only way. (4hp)</span>
+                </button>
+                <button class="car-btn" data-car="hotrod">
+                    <span class="bike-swatch" style="background:#B71C1C"></span>
+                    <span class="bike-name">Hot Rod</span>
+                    <span class="bike-stat">225 MPH</span>
+                    <span class="bike-desc">Chrome pipes and raw American muscle. (5hp)</span>
+                </button>
+                <button class="car-btn" data-car="armoredtruck">
+                    <span class="bike-swatch" style="background:#424242"></span>
+                    <span class="bike-name">Armored Truck</span>
+                    <span class="bike-stat">87 MPH</span>
+                    <span class="bike-desc">Built like a tank. Moves like one too. (12hp)</span>
+                </button>
+                <button class="car-btn" data-car="schoolbus">
+                    <span class="bike-swatch" style="background:#FFC107"></span>
+                    <span class="bike-name">School Bus</span>
+                    <span class="bike-stat">75 MPH</span>
+                    <span class="bike-desc">All aboard! Next stop: chaos. (9hp)</span>
+                </button>
+            </div>
+            <button id="carQuickPlay" class="car-play-btn">Drive Selected Car</button>
+
+            <p class="section-label" style="margin-top:14px">Custom Color <span style="opacity:0.4; font-size:0.7rem; text-transform:none">(applies to selected vehicle)</span></p>
+            <div class="color-palette" id="colorPalette">
+                <button class="color-swatch" data-color="" title="Default" style="background:linear-gradient(135deg,#666,#333);position:relative;">
+                    <span style="font-size:10px;color:#fff;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">DEF</span>
+                </button>
+                <button class="color-swatch" data-color="#FF0000" title="Red" style="background:#FF0000"></button>
+                <button class="color-swatch" data-color="#FF4400" title="Orange Red" style="background:#FF4400"></button>
+                <button class="color-swatch" data-color="#FF8800" title="Orange" style="background:#FF8800"></button>
+                <button class="color-swatch" data-color="#FFCC00" title="Gold" style="background:#FFCC00"></button>
+                <button class="color-swatch" data-color="#FFFF00" title="Yellow" style="background:#FFFF00"></button>
+                <button class="color-swatch" data-color="#88FF00" title="Lime" style="background:#88FF00"></button>
+                <button class="color-swatch" data-color="#00CC00" title="Green" style="background:#00CC00"></button>
+                <button class="color-swatch" data-color="#00CC88" title="Teal" style="background:#00CC88"></button>
+                <button class="color-swatch" data-color="#00CCFF" title="Cyan" style="background:#00CCFF"></button>
+                <button class="color-swatch" data-color="#0066FF" title="Blue" style="background:#0066FF"></button>
+                <button class="color-swatch" data-color="#4400FF" title="Indigo" style="background:#4400FF"></button>
+                <button class="color-swatch" data-color="#8800FF" title="Purple" style="background:#8800FF"></button>
+                <button class="color-swatch" data-color="#FF00FF" title="Magenta" style="background:#FF00FF"></button>
+                <button class="color-swatch" data-color="#FF0088" title="Pink" style="background:#FF0088"></button>
+                <button class="color-swatch" data-color="#FFFFFF" title="White" style="background:#FFFFFF"></button>
+                <button class="color-swatch" data-color="#AAAAAA" title="Silver" style="background:#AAAAAA"></button>
+                <button class="color-swatch" data-color="#555555" title="Gray" style="background:#555555"></button>
+                <button class="color-swatch" data-color="#111111" title="Black" style="background:#111111"></button>
+            </div>
+        </div>
+
+        <!-- ============ WEAPONS TAB ============ -->
+        <div id="tab-weapons" class="tab-panel">
+            <p class="section-label">Choose your weapon <span style="opacity:0.4; font-size:0.7rem; text-transform:none">(Zombie / Cyborg modes)</span></p>
+            <div class="gun-select">
+                <button class="gun-btn selected" data-gun="pistol">
+                    <span class="gun-swatch" style="background:#AAAAAA"></span>
+                    <span class="gun-name">Pistol</span>
+                    <span class="gun-stat">&infin; ammo</span>
+                    <span class="gun-dmg">1dmg</span>
+                    <span class="gun-desc">Reliable 9mm, infinite ammo</span>
+                </button>
+                <button class="gun-btn" data-gun="shotgun">
+                    <span class="gun-swatch" style="background:#8B4513"></span>
+                    <span class="gun-name">Shotgun</span>
+                    <span class="gun-stat">30 shells</span>
+                    <span class="gun-dmg">2dmg</span>
+                    <span class="gun-desc">Devastating close range</span>
+                </button>
+                <button class="gun-btn" data-gun="smg">
+                    <span class="gun-swatch" style="background:#555555"></span>
+                    <span class="gun-name">SMG</span>
+                    <span class="gun-stat">200 rounds</span>
+                    <span class="gun-dmg">0.5dmg</span>
+                    <span class="gun-desc">Rapid fire</span>
+                </button>
+                <button class="gun-btn" data-gun="ak47">
+                    <span class="gun-swatch" style="background:#8B6914"></span>
+                    <span class="gun-name">AK-47</span>
+                    <span class="gun-stat">120 rounds</span>
+                    <span class="gun-dmg">1.5dmg</span>
+                    <span class="gun-desc">Balanced assault rifle</span>
+                </button>
+                <button class="gun-btn" data-gun="m16">
+                    <span class="gun-swatch" style="background:#2F4F2F"></span>
+                    <span class="gun-name">M16</span>
+                    <span class="gun-stat">90 rounds</span>
+                    <span class="gun-dmg">1.2dmg</span>
+                    <span class="gun-desc">3-round burst, precise</span>
+                </button>
+                <button class="gun-btn" data-gun="sniper">
+                    <span class="gun-swatch" style="background:#333333"></span>
+                    <span class="gun-name">Sniper</span>
+                    <span class="gun-stat">20 rounds</span>
+                    <span class="gun-dmg">5dmg</span>
+                    <span class="gun-desc">One shot, one kill</span>
+                </button>
+                <button class="gun-btn" data-gun="minigun">
+                    <span class="gun-swatch" style="background:#666666"></span>
+                    <span class="gun-name">Minigun</span>
+                    <span class="gun-stat">300 rounds</span>
+                    <span class="gun-dmg">0.7dmg</span>
+                    <span class="gun-desc">Insane fire rate after spin-up</span>
+                </button>
+                <button class="gun-btn" data-gun="rpg">
+                    <span class="gun-swatch" style="background:#556B2F"></span>
+                    <span class="gun-name">RPG</span>
+                    <span class="gun-stat">8 rockets</span>
+                    <span class="gun-dmg">10dmg</span>
+                    <span class="gun-desc">Explosive area damage</span>
+                </button>
+                <button class="gun-btn" data-gun="flamethrower">
+                    <span class="gun-swatch" style="background:#DD4400"></span>
+                    <span class="gun-name">Flamethrower</span>
+                    <span class="gun-stat">350 fuel</span>
+                    <span class="gun-dmg">0.4dmg</span>
+                    <span class="gun-desc">Long range inferno</span>
+                </button>
+                <button class="gun-btn" data-gun="deagle">
+                    <span class="gun-swatch" style="background:#C0C0C0"></span>
+                    <span class="gun-name">Desert Eagle</span>
+                    <span class="gun-stat">42 rounds</span>
+                    <span class="gun-dmg">3dmg</span>
+                    <span class="gun-desc">Hand cannon</span>
+                </button>
+                <button class="gun-btn" data-gun="dualuzis">
+                    <span class="gun-swatch" style="background:#444444"></span>
+                    <span class="gun-name">Dual Uzis</span>
+                    <span class="gun-stat">180 rounds</span>
+                    <span class="gun-dmg">0.6dmg</span>
+                    <span class="gun-desc">Double the trouble</span>
+                </button>
+                <button class="gun-btn" data-gun="crossbow">
+                    <span class="gun-swatch" style="background:#654321"></span>
+                    <span class="gun-name">Crossbow</span>
+                    <span class="gun-stat">30 bolts</span>
+                    <span class="gun-dmg">4dmg</span>
+                    <span class="gun-desc">Silent, piercing bolts</span>
+                </button>
+                <button class="gun-btn" data-gun="destroyer">
+                    <span class="gun-swatch" style="background:#FF0044"></span>
+                    <span class="gun-name">Destroyer</span>
+                    <span class="gun-stat">&infin; missiles</span>
+                    <span class="gun-dmg">8dmg</span>
+                    <span class="gun-desc">Heat-seeking missiles, infinite ammo</span>
+                </button>
+                <button class="gun-btn" data-gun="laser">
+                    <span class="gun-swatch" style="background:#FF00FF"></span>
+                    <span class="gun-name">Laser Rifle</span>
+                    <span class="gun-stat">200 shots</span>
+                    <span class="gun-dmg">2dmg</span>
+                    <span class="gun-desc">Fast piercing beam</span>
+                </button>
+                <button class="gun-btn" data-gun="grenade">
+                    <span class="gun-swatch" style="background:#556B2F"></span>
+                    <span class="gun-name">Grenade Launcher</span>
+                    <span class="gun-stat">24 grenades</span>
+                    <span class="gun-dmg">4dmg</span>
+                    <span class="gun-desc">Explosive grenades</span>
+                </button>
+                <button class="gun-btn" data-gun="plasma">
+                    <span class="gun-swatch" style="background:#00CCFF"></span>
+                    <span class="gun-name">Plasma Cannon</span>
+                    <span class="gun-stat">15 blasts</span>
+                    <span class="gun-dmg">15dmg</span>
+                    <span class="gun-desc">Devastating plasma blasts</span>
+                </button>
+                <button class="gun-btn" data-gun="railgun">
+                    <span class="gun-swatch" style="background:#4444FF"></span>
+                    <span class="gun-name">Railgun</span>
+                    <span class="gun-stat">8 shots</span>
+                    <span class="gun-dmg">20dmg</span>
+                    <span class="gun-desc">Instant kill, slow reload</span>
+                </button>
+                <button class="gun-btn" data-gun="icegun">
+                    <span class="gun-swatch" style="background:#88DDFF"></span>
+                    <span class="gun-name">Ice Gun</span>
+                    <span class="gun-stat">100 shots</span>
+                    <span class="gun-dmg">1dmg</span>
+                    <span class="gun-desc">Freezes enemies solid</span>
+                </button>
+                <button class="gun-btn" data-gun="thunderstaff">
+                    <span class="gun-swatch" style="background:#FFFF00"></span>
+                    <span class="gun-name">Thunder Staff</span>
+                    <span class="gun-stat">60 shots</span>
+                    <span class="gun-dmg">2dmg</span>
+                    <span class="gun-desc">Chain lightning x3</span>
+                </button>
+                <button class="gun-btn" data-gun="acidlauncher">
+                    <span class="gun-swatch" style="background:#44FF00"></span>
+                    <span class="gun-name">Acid Launcher</span>
+                    <span class="gun-stat">40 shots</span>
+                    <span class="gun-dmg">1dmg</span>
+                    <span class="gun-desc">DOT puddles on ground</span>
+                </button>
+                <button class="gun-btn" data-gun="boomerang">
+                    <span class="gun-swatch" style="background:#CC8844"></span>
+                    <span class="gun-name">Boomerang</span>
+                    <span class="gun-stat">INF</span>
+                    <span class="gun-dmg">3dmg</span>
+                    <span class="gun-desc">Returns to player</span>
+                </button>
+                <button class="gun-btn" data-gun="shuriken">
+                    <span class="gun-swatch" style="background:#AAAAAA"></span>
+                    <span class="gun-name">Shuriken</span>
+                    <span class="gun-stat">150 shots</span>
+                    <span class="gun-dmg">1.5dmg</span>
+                    <span class="gun-desc">Rapid 3-star throw</span>
+                </button>
+                <button class="gun-btn" data-gun="gravitygun">
+                    <span class="gun-swatch" style="background:#9944FF"></span>
+                    <span class="gun-name">Gravity Gun</span>
+                    <span class="gun-stat">30 shots</span>
+                    <span class="gun-dmg">2dmg</span>
+                    <span class="gun-desc">Pulls enemies together</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ============ TIME OF DAY TAB ============ -->
+        <div id="tab-time" class="tab-panel">
+            <p class="section-label">Time of Day</p>
+            <div class="time-select">
+                <button class="time-btn selected" data-time="day">
+                    <span class="time-icon">&#x2600;&#xFE0F;</span>
+                    <span class="time-name">Day</span>
+                </button>
+                <button class="time-btn" data-time="sunset">
+                    <span class="time-icon">&#x1F305;</span>
+                    <span class="time-name">Sunset</span>
+                </button>
+                <button class="time-btn" data-time="night">
+                    <span class="time-icon">&#x1F319;</span>
+                    <span class="time-name">Night</span>
+                </button>
+                <button class="time-btn" data-time="auto">
+                    <span class="time-icon">&#x1F504;</span>
+                    <span class="time-name">Auto</span>
+                </button>
+                <button class="time-btn" data-time="dawn">
+                    <span class="time-icon">&#x1F304;</span>
+                    <span class="time-name">Dawn</span>
+                </button>
+                <button class="time-btn" data-time="overcast">
+                    <span class="time-icon">&#x2601;&#xFE0F;</span>
+                    <span class="time-name">Overcast</span>
+                </button>
+                <button class="time-btn" data-time="midnight">
+                    <span class="time-icon">&#x1F30C;</span>
+                    <span class="time-name">Midnight</span>
+                </button>
+            </div>
+
+            <p class="section-label">Weather</p>
+            <div class="weather-select">
+                <button class="weather-btn selected" data-weather="clear">
+                    <span class="time-icon">&#x2600;&#xFE0F;</span>
+                    <span class="time-name">Clear</span>
+                </button>
+                <button class="weather-btn" data-weather="rain">
+                    <span class="time-icon">&#x1F327;&#xFE0F;</span>
+                    <span class="time-name">Rain</span>
+                </button>
+                <button class="weather-btn" data-weather="snow">
+                    <span class="time-icon">&#x2744;&#xFE0F;</span>
+                    <span class="time-name">Snow</span>
+                </button>
+                <button class="weather-btn" data-weather="fog">
+                    <span class="time-icon">&#x1F32B;&#xFE0F;</span>
+                    <span class="time-name">Fog</span>
+                </button>
+                <button class="weather-btn" data-weather="storm">
+                    <span class="time-icon">&#x26A1;</span>
+                    <span class="time-name">Storm</span>
+                </button>
+                <button class="weather-btn" data-weather="sandstorm">
+                    <span class="time-icon">&#x1F3DC;&#xFE0F;</span>
+                    <span class="time-name">Sandstorm</span>
+                </button>
+                <button class="weather-btn" data-weather="hail">
+                    <span class="time-icon">&#x1F9CA;</span>
+                    <span class="time-name">Hail</span>
+                </button>
+                <button class="weather-btn" data-weather="blizzard">
+                    <span class="time-icon">&#x1F328;&#xFE0F;</span>
+                    <span class="time-name">Blizzard</span>
+                </button>
+                <button class="weather-btn" data-weather="heatwave">
+                    <span class="time-icon">&#x1F525;</span>
+                    <span class="time-name">Heatwave</span>
+                </button>
+                <button class="weather-btn" data-weather="ash">
+                    <span class="time-icon">&#x1F30B;</span>
+                    <span class="time-name">Ash</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ============ MAPS TAB ============ -->
+        <div id="tab-maps" class="tab-panel">
+            <p class="section-label">Choose your map</p>
+            <div class="map-select">
+                <button class="map-btn" data-map="street">
+                    <span class="map-icon">&#x1F6A7;</span>
+                    <span class="map-name">Street</span>
+                    <span class="map-desc">Ramps + obstacles</span>
+                </button>
+                <button class="map-btn" data-map="ramppark">
+                    <span class="map-icon">&#x1F3C1;</span>
+                    <span class="map-name">Ramp Park</span>
+                    <span class="map-desc">Ramps only</span>
+                </button>
+                <button class="map-btn" data-map="freeride">
+                    <span class="map-icon">&#x1F6E3;&#xFE0F;</span>
+                    <span class="map-name">Free Ride</span>
+                    <span class="map-desc">Open road, no obstacles</span>
+                </button>
+                <button class="map-btn" data-map="highway">
+                    <span class="map-icon">&#x1F697;</span>
+                    <span class="map-name">Highway</span>
+                    <span class="map-desc">Dense traffic, no ramps</span>
+                </button>
+                <button class="map-btn" data-map="megaramps">
+                    <span class="map-icon">&#x1F680;</span>
+                    <span class="map-name">Mega Ramps</span>
+                    <span class="map-desc">Huge ramps, big air</span>
+                </button>
+                <button class="map-btn" data-map="skatepark">
+                    <span class="map-icon">&#x1F6F9;</span>
+                    <span class="map-name">Skate Park</span>
+                    <span class="map-desc">Halfpipes, rails & kickers</span>
+                </button>
+                <button class="map-btn" data-map="desert">
+                    <span class="map-icon">&#x1F3DC;&#xFE0F;</span>
+                    <span class="map-name">Desert</span>
+                    <span class="map-desc">Sand dunes & cacti</span>
+                </button>
+                <button class="map-btn" data-map="mountain">
+                    <span class="map-icon">&#x26F0;&#xFE0F;</span>
+                    <span class="map-name">Mountain</span>
+                    <span class="map-desc">Rocky ramps & boulders</span>
+                </button>
+                <button class="map-btn" data-map="city">
+                    <span class="map-icon">&#x1F3D9;&#xFE0F;</span>
+                    <span class="map-name">City</span>
+                    <span class="map-desc">Urban obstacles</span>
+                </button>
+                <button class="map-btn" data-map="forest">
+                    <span class="map-icon">&#x1F332;</span>
+                    <span class="map-name">Forest</span>
+                    <span class="map-desc">Logs & stumps</span>
+                </button>
+                <button class="map-btn" data-map="beach">
+                    <span class="map-icon">&#x1F3D6;&#xFE0F;</span>
+                    <span class="map-name">Beach</span>
+                    <span class="map-desc">Sand & umbrellas</span>
+                </button>
+                <button class="map-btn" data-map="arctic">
+                    <span class="map-icon">&#x2744;&#xFE0F;</span>
+                    <span class="map-name">Arctic</span>
+                    <span class="map-desc">Ice ramps & icebergs</span>
+                </button>
+                <button class="map-btn" data-map="snow">
+                    <span class="map-icon">&#x26C4;</span>
+                    <span class="map-name">Snow</span>
+                    <span class="map-desc">Winter wonderland</span>
+                </button>
+                <button class="map-btn" data-map="junkyard">
+                    <span class="map-icon">&#x1F6D2;</span>
+                    <span class="map-name">Junkyard</span>
+                    <span class="map-desc">Wrecks & scrap</span>
+                </button>
+                <button class="map-btn" data-map="volcano">
+                    <span class="map-icon">&#x1F30B;</span>
+                    <span class="map-name">Volcano</span>
+                    <span class="map-desc">Lava rocks & ramps</span>
+                </button>
+                <button class="map-btn" data-map="rooftop">
+                    <span class="map-icon">&#x1F3E2;</span>
+                    <span class="map-name">Rooftop</span>
+                    <span class="map-desc">AC units & vents</span>
+                </button>
+                <button class="map-btn" data-map="offroad">
+                    <span class="map-icon">&#x1F6FB;</span>
+                    <span class="map-name">Off Road</span>
+                    <span class="map-desc">Dirt hills & mud pits</span>
+                </button>
+                <button class="map-btn" data-map="zombie">
+                    <span class="map-icon">&#x1F9DF;</span>
+                    <span class="map-name">Zombie Apocalypse</span>
+                    <span class="map-desc">Survive the horde</span>
+                </button>
+                <button class="map-btn" data-map="cyborg">
+                    <span class="map-icon">&#x1F916;</span>
+                    <span class="map-name">Cyborg Invasion</span>
+                    <span class="map-desc">Battle the machines</span>
+                </button>
+                <button class="map-btn" data-map="swamp">
+                    <span class="map-icon">&#x1F438;</span>
+                    <span class="map-name">Swamp</span>
+                    <span class="map-desc">Muddy logs & lily pads</span>
+                </button>
+                <button class="map-btn" data-map="space">
+                    <span class="map-icon">&#x1F30C;</span>
+                    <span class="map-name">Space</span>
+                    <span class="map-desc">Asteroids & craters</span>
+                </button>
+                <button class="map-btn" data-map="neon">
+                    <span class="map-icon">&#x1F4A0;</span>
+                    <span class="map-name">Neon City</span>
+                    <span class="map-desc">Cyberpunk neon ramps</span>
+                </button>
+                <button class="map-btn" data-map="loopdeloop">
+                    <span class="map-icon">&#x1F3A2;</span>
+                    <span class="map-name">Loop De Loop</span>
+                    <span class="map-desc">360&deg; loops &amp; half-loops</span>
+                </button>
+            </div>
+            <p class="section-label" style="margin-top:14px">Difficulty <span style="opacity:0.4; font-size:0.7rem; text-transform:none">(Zombie / Cyborg modes)</span></p>
+            <div class="diff-select">
+                <button class="diff-btn" data-difficulty="easy" style="color:#44FF44">Easy</button>
+                <button class="diff-btn selected" data-difficulty="regular" style="color:#FFFFFF">Regular</button>
+                <button class="diff-btn" data-difficulty="medium" style="color:#FFCC00">Medium</button>
+                <button class="diff-btn" data-difficulty="hard" style="color:#FF6600">Hard</button>
+                <button class="diff-btn" data-difficulty="impossible" style="color:#FF0000">Impossible</button>
+            </div>
+        </div>
+
+        <!-- ============ STYLE TAB ============ -->
+        <div id="tab-style" class="tab-panel">
+            <p class="section-label">Helmet Style</p>
+            <div class="style-select">
+                <button class="helmet-btn selected" data-helmet="sport">
+                    <span class="style-icon">&#x1F3CD;&#xFE0F;</span>
+                    <span class="style-name">Sport</span>
+                    <span class="style-desc">Full-face sport helmet</span>
+                </button>
+                <button class="helmet-btn" data-helmet="motocross">
+                    <span class="style-icon">&#x26D1;&#xFE0F;</span>
+                    <span class="style-name">Motocross</span>
+                    <span class="style-desc">Off-road with visor peak</span>
+                </button>
+                <button class="helmet-btn" data-helmet="openface">
+                    <span class="style-icon">&#x1F9D1;</span>
+                    <span class="style-name">Open Face</span>
+                    <span class="style-desc">Classic 3/4 helmet</span>
+                </button>
+                <button class="helmet-btn" data-helmet="retro">
+                    <span class="style-icon">&#x1F4AB;</span>
+                    <span class="style-name">Retro</span>
+                    <span class="style-desc">Vintage bubble helmet</span>
+                </button>
+                <button class="helmet-btn" data-helmet="racing">
+                    <span class="style-icon">&#x1F3C1;</span>
+                    <span class="style-name">Racing</span>
+                    <span class="style-desc">Aero with rear spoiler</span>
+                </button>
+                <button class="helmet-btn" data-helmet="fullface">
+                    <span class="style-icon">&#x1F6E1;&#xFE0F;</span>
+                    <span class="style-name">Full Face</span>
+                    <span class="style-desc">Solid chin bar, narrow visor</span>
+                </button>
+                <button class="helmet-btn" data-helmet="modular">
+                    <span class="style-icon">&#x2699;&#xFE0F;</span>
+                    <span class="style-name">Modular</span>
+                    <span class="style-desc">Flip-up chin, wide visor</span>
+                </button>
+                <button class="helmet-btn" data-helmet="dual">
+                    <span class="style-icon">&#x1F3D4;&#xFE0F;</span>
+                    <span class="style-name">Dual Sport</span>
+                    <span class="style-desc">Peak visor + chin guard</span>
+                </button>
+                <button class="helmet-btn" data-helmet="novelty">
+                    <span class="style-icon">&#x1F60E;</span>
+                    <span class="style-name">Novelty</span>
+                    <span class="style-desc">Half helmet, aviator shades</span>
+                </button>
+                <button class="helmet-btn" data-helmet="none">
+                    <span class="style-icon">&#x1F468;</span>
+                    <span class="style-name">No Helmet</span>
+                    <span class="style-desc">Live dangerously</span>
+                </button>
+                <button class="helmet-btn" data-helmet="trooper">
+                    <span class="style-icon">&#x1F916;</span>
+                    <span class="style-name">Trooper</span>
+                    <span class="style-desc">Sci-fi soldier</span>
+                </button>
+                <button class="helmet-btn" data-helmet="viking">
+                    <span class="style-icon">&#x2694;&#xFE0F;</span>
+                    <span class="style-name">Viking</span>
+                    <span class="style-desc">Horned warrior</span>
+                </button>
+                <button class="helmet-btn" data-helmet="samurai">
+                    <span class="style-icon">&#x1F3EF;</span>
+                    <span class="style-name">Samurai</span>
+                    <span class="style-desc">Kabuto helm</span>
+                </button>
+                <button class="helmet-btn" data-helmet="roman">
+                    <span class="style-icon">&#x1F3DB;&#xFE0F;</span>
+                    <span class="style-name">Roman</span>
+                    <span class="style-desc">Centurion plume</span>
+                </button>
+                <button class="helmet-btn" data-helmet="astronaut">
+                    <span class="style-icon">&#x1F680;</span>
+                    <span class="style-name">Astronaut</span>
+                    <span class="style-desc">Space visor</span>
+                </button>
+                <button class="helmet-btn" data-helmet="knight">
+                    <span class="style-icon">&#x1F6E1;&#xFE0F;</span>
+                    <span class="style-name">Knight</span>
+                    <span class="style-desc">Medieval bucket</span>
+                </button>
+                <button class="helmet-btn" data-helmet="pilot">
+                    <span class="style-icon">&#x2708;&#xFE0F;</span>
+                    <span class="style-name">Pilot</span>
+                    <span class="style-desc">Aviator cap</span>
+                </button>
+                <button class="helmet-btn" data-helmet="firefighter">
+                    <span class="style-icon">&#x1F692;</span>
+                    <span class="style-name">Firefighter</span>
+                    <span class="style-desc">Fire helmet</span>
+                </button>
+                <button class="helmet-btn" data-helmet="construction">
+                    <span class="style-icon">&#x1F477;</span>
+                    <span class="style-name">Hard Hat</span>
+                    <span class="style-desc">Safety first</span>
+                </button>
+                <button class="helmet-btn" data-helmet="crown">
+                    <span class="style-icon">&#x1F451;</span>
+                    <span class="style-name">Crown</span>
+                    <span class="style-desc">Royal ride</span>
+                </button>
+                <button class="helmet-btn" data-helmet="tophat">
+                    <span class="style-icon">&#x1F3A9;</span>
+                    <span class="style-name">Top Hat</span>
+                    <span class="style-desc">Classy rider</span>
+                </button>
+                <button class="helmet-btn" data-helmet="beanie">
+                    <span class="style-icon">&#x1F9E2;</span>
+                    <span class="style-name">Beanie</span>
+                    <span class="style-desc">Cozy knit cap</span>
+                </button>
+                <button class="helmet-btn" data-helmet="bandana">
+                    <span class="style-icon">&#x1FA96;</span>
+                    <span class="style-name">Bandana</span>
+                    <span class="style-desc">Outlaw style</span>
+                </button>
+                <button class="helmet-btn" data-helmet="baseball">
+                    <span class="style-icon">&#x1F9E2;</span>
+                    <span class="style-name">Baseball Cap</span>
+                    <span class="style-desc">Backwards snap</span>
+                </button>
+                <button class="helmet-btn" data-helmet="mohawk">
+                    <span class="style-icon">&#x1F3B8;</span>
+                    <span class="style-name">Mohawk</span>
+                    <span class="style-desc">Punk rock hair</span>
+                </button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Suit Color</p>
+            <div class="color-palette" id="suitPalette">
+                <button class="suit-swatch" data-suit="" title="Default (Black)" style="background:linear-gradient(135deg,#333,#111);position:relative;">
+                    <span style="font-size:10px;color:#fff;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">DEF</span>
+                </button>
+                <button class="suit-swatch" data-suit="#CC0000" title="Red" style="background:#CC0000"></button>
+                <button class="suit-swatch" data-suit="#FF4400" title="Orange" style="background:#FF4400"></button>
+                <button class="suit-swatch" data-suit="#FFAA00" title="Gold" style="background:#FFAA00"></button>
+                <button class="suit-swatch" data-suit="#FFFF00" title="Yellow" style="background:#FFFF00"></button>
+                <button class="suit-swatch" data-suit="#00AA00" title="Green" style="background:#00AA00"></button>
+                <button class="suit-swatch" data-suit="#0088CC" title="Blue" style="background:#0088CC"></button>
+                <button class="suit-swatch" data-suit="#4400CC" title="Purple" style="background:#4400CC"></button>
+                <button class="suit-swatch" data-suit="#FF00AA" title="Pink" style="background:#FF00AA"></button>
+                <button class="suit-swatch" data-suit="#FFFFFF" title="White" style="background:#FFFFFF"></button>
+                <button class="suit-swatch" data-suit="#888888" title="Gray" style="background:#888888"></button>
+                <button class="suit-swatch" data-suit="#444444" title="Dark Gray" style="background:#444444"></button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Glove Color</p>
+            <div class="color-palette" id="glovePalette">
+                <button class="glove-swatch" data-glove="" title="Default (Dark)" style="background:linear-gradient(135deg,#444,#222);position:relative;">
+                    <span style="font-size:10px;color:#fff;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">DEF</span>
+                </button>
+                <button class="glove-swatch" data-glove="#CC0000" title="Red" style="background:#CC0000"></button>
+                <button class="glove-swatch" data-glove="#FF6600" title="Orange" style="background:#FF6600"></button>
+                <button class="glove-swatch" data-glove="#FFCC00" title="Yellow" style="background:#FFCC00"></button>
+                <button class="glove-swatch" data-glove="#00CC00" title="Green" style="background:#00CC00"></button>
+                <button class="glove-swatch" data-glove="#0066FF" title="Blue" style="background:#0066FF"></button>
+                <button class="glove-swatch" data-glove="#8800FF" title="Purple" style="background:#8800FF"></button>
+                <button class="glove-swatch" data-glove="#FFFFFF" title="White" style="background:#FFFFFF"></button>
+                <button class="glove-swatch" data-glove="#111111" title="Black" style="background:#111111"></button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Fork Color <span style="opacity:0.4; font-size:0.7rem; text-transform:none">(front suspension tubes)</span></p>
+            <div class="color-palette" id="forkPalette">
+                <button class="fork-swatch" data-fork="" title="Default (Gold)" style="background:linear-gradient(135deg,#CCAA00,#886600);position:relative;">
+                    <span style="font-size:10px;color:#fff;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">DEF</span>
+                </button>
+                <button class="fork-swatch" data-fork="#FFD700" title="Gold" style="background:#FFD700"></button>
+                <button class="fork-swatch" data-fork="#FF0000" title="Red" style="background:#FF0000"></button>
+                <button class="fork-swatch" data-fork="#FF4400" title="Orange" style="background:#FF4400"></button>
+                <button class="fork-swatch" data-fork="#00CC00" title="Green" style="background:#00CC00"></button>
+                <button class="fork-swatch" data-fork="#0066FF" title="Blue" style="background:#0066FF"></button>
+                <button class="fork-swatch" data-fork="#8800FF" title="Purple" style="background:#8800FF"></button>
+                <button class="fork-swatch" data-fork="#00CCFF" title="Cyan" style="background:#00CCFF"></button>
+                <button class="fork-swatch" data-fork="#FF00FF" title="Magenta" style="background:#FF00FF"></button>
+                <button class="fork-swatch" data-fork="#DDDDDD" title="Chrome" style="background:#DDDDDD"></button>
+                <button class="fork-swatch" data-fork="#333333" title="Black" style="background:#333333"></button>
+                <button class="fork-swatch" data-fork="#FFFFFF" title="White" style="background:#FFFFFF"></button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Secondary Frame Color <span style="opacity:0.4; font-size:0.7rem; text-transform:none">(lower fairing, tail, frame)</span></p>
+            <div class="color-palette" id="secondaryPalette">
+                <button class="secondary-swatch" data-secondary="" title="Default (Same as primary)" style="background:linear-gradient(135deg,#666,#333);position:relative;">
+                    <span style="font-size:10px;color:#fff;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">DEF</span>
+                </button>
+                <button class="secondary-swatch" data-secondary="#FF0000" title="Red" style="background:#FF0000"></button>
+                <button class="secondary-swatch" data-secondary="#FF6600" title="Orange" style="background:#FF6600"></button>
+                <button class="secondary-swatch" data-secondary="#FFCC00" title="Gold" style="background:#FFCC00"></button>
+                <button class="secondary-swatch" data-secondary="#00CC00" title="Green" style="background:#00CC00"></button>
+                <button class="secondary-swatch" data-secondary="#0066FF" title="Blue" style="background:#0066FF"></button>
+                <button class="secondary-swatch" data-secondary="#8800FF" title="Purple" style="background:#8800FF"></button>
+                <button class="secondary-swatch" data-secondary="#FF00FF" title="Magenta" style="background:#FF00FF"></button>
+                <button class="secondary-swatch" data-secondary="#FFFFFF" title="White" style="background:#FFFFFF"></button>
+                <button class="secondary-swatch" data-secondary="#AAAAAA" title="Silver" style="background:#AAAAAA"></button>
+                <button class="secondary-swatch" data-secondary="#333333" title="Dark" style="background:#333333"></button>
+                <button class="secondary-swatch" data-secondary="#111111" title="Black" style="background:#111111"></button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Character Build</p>
+            <div class="build-select">
+                <button class="build-btn selected" data-build="average">
+                    <span class="style-name">Average</span>
+                </button>
+                <button class="build-btn" data-build="slim">
+                    <span class="style-name">Slim</span>
+                </button>
+                <button class="build-btn" data-build="muscular">
+                    <span class="style-name">Muscular</span>
+                </button>
+                <button class="build-btn" data-build="heavy">
+                    <span class="style-name">Heavy</span>
+                </button>
+            </div>
+
+            <p class="section-label">Skin Color</p>
+            <div class="color-palette" id="skinPalette">
+                <button class="skin-swatch selected" data-skin="" title="Default" style="background:#D2956E"></button>
+                <button class="skin-swatch" data-skin="#FFDBB4" title="Light" style="background:#FFDBB4"></button>
+                <button class="skin-swatch" data-skin="#C68642" title="Medium" style="background:#C68642"></button>
+                <button class="skin-swatch" data-skin="#8D5524" title="Tan" style="background:#8D5524"></button>
+                <button class="skin-swatch" data-skin="#613915" title="Brown" style="background:#613915"></button>
+                <button class="skin-swatch" data-skin="#3C2415" title="Dark" style="background:#3C2415"></button>
+                <button class="skin-swatch" data-skin="#FFE0BD" title="Fair" style="background:#FFE0BD"></button>
+                <button class="skin-swatch" data-skin="#FFCD94" title="Peach" style="background:#FFCD94"></button>
+            </div>
+
+            <p class="section-label">Hair Style</p>
+            <div class="hair-select">
+                <button class="hair-btn selected" data-hair="short">
+                    <span class="style-name">Short</span>
+                </button>
+                <button class="hair-btn" data-hair="long">
+                    <span class="style-name">Long</span>
+                </button>
+                <button class="hair-btn" data-hair="buzz">
+                    <span class="style-name">Buzz Cut</span>
+                </button>
+                <button class="hair-btn" data-hair="curly">
+                    <span class="style-name">Curly</span>
+                </button>
+                <button class="hair-btn" data-hair="none">
+                    <span class="style-name">Bald</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ============ WHEELS TAB ============ -->
+        <div id="tab-wheels" class="tab-panel">
+            <p class="section-label">Tire Style</p>
+            <div class="style-select">
+                <button class="tire-btn selected" data-tire="sport">
+                    <span class="style-name">Sport</span>
+                    <span class="style-desc">Standard black tire</span>
+                </button>
+                <button class="tire-btn" data-tire="offroad">
+                    <span class="style-name">Off-Road</span>
+                    <span class="style-desc">Knobby tread pattern</span>
+                </button>
+                <button class="tire-btn" data-tire="slick">
+                    <span class="style-name">Slick</span>
+                    <span class="style-desc">Smooth, no tread</span>
+                </button>
+                <button class="tire-btn" data-tire="whitewall">
+                    <span class="style-name">Whitewall</span>
+                    <span class="style-desc">White stripe sidewall</span>
+                </button>
+                <button class="tire-btn" data-tire="colored">
+                    <span class="style-name">Colored</span>
+                    <span class="style-desc">Uses rim color on tire</span>
+                </button>
+                <button class="tire-btn" data-tire="glow">
+                    <span class="style-name">Glow</span>
+                    <span class="style-desc">Neon glow effect</span>
+                </button>
+                <button class="tire-btn" data-tire="racing">
+                    <span class="style-name">Racing</span>
+                    <span class="style-desc">Red-striped</span>
+                </button>
+                <button class="tire-btn" data-tire="mud">
+                    <span class="style-name">Mud</span>
+                    <span class="style-desc">Brown mud-caked</span>
+                </button>
+                <button class="tire-btn" data-tire="neon">
+                    <span class="style-name">Neon</span>
+                    <span class="style-desc">Glowing outline</span>
+                </button>
+                <button class="tire-btn" data-tire="camo">
+                    <span class="style-name">Camo</span>
+                    <span class="style-desc">Camouflage pattern</span>
+                </button>
+                <button class="tire-btn" data-tire="chrome">
+                    <span class="style-name">Chrome</span>
+                    <span class="style-desc">Metallic silver</span>
+                </button>
+                <button class="tire-btn" data-tire="vintage">
+                    <span class="style-name">Vintage</span>
+                    <span class="style-desc">Tan classic tire</span>
+                </button>
+                <button class="tire-btn" data-tire="winter">
+                    <span class="style-name">Winter</span>
+                    <span class="style-desc">Studded ice tire</span>
+                </button>
+                <button class="tire-btn" data-tire="drag">
+                    <span class="style-name">Drag</span>
+                    <span class="style-desc">Wide drag slick</span>
+                </button>
+                <button class="tire-btn" data-tire="balloon">
+                    <span class="style-name">Balloon</span>
+                    <span class="style-desc">Wider rounder profile</span>
+                </button>
+                <button class="tire-btn" data-tire="dot">
+                    <span class="style-name">Dot</span>
+                    <span class="style-desc">Dotted pattern</span>
+                </button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Rim Style</p>
+            <div class="style-select">
+                <button class="rim-btn selected" data-rim="spoke">
+                    <span class="style-name">Spoke</span>
+                    <span class="style-desc">Y-spoke pattern</span>
+                </button>
+                <button class="rim-btn" data-rim="mesh">
+                    <span class="style-name">Mesh</span>
+                    <span class="style-desc">Many thin spokes</span>
+                </button>
+                <button class="rim-btn" data-rim="solid">
+                    <span class="style-name">Solid</span>
+                    <span class="style-desc">Solid disc wheel</span>
+                </button>
+                <button class="rim-btn" data-rim="star">
+                    <span class="style-name">Star</span>
+                    <span class="style-desc">5-point star pattern</span>
+                </button>
+                <button class="rim-btn" data-rim="chrome">
+                    <span class="style-name">Chrome</span>
+                    <span class="style-desc">Shiny chrome</span>
+                </button>
+                <button class="rim-btn" data-rim="carbon">
+                    <span class="style-name">Carbon</span>
+                    <span class="style-desc">Dark carbon fiber</span>
+                </button>
+                <button class="rim-btn" data-rim="turbine">
+                    <span class="style-name">Turbine</span>
+                    <span class="style-desc">Curved blade spokes</span>
+                </button>
+                <button class="rim-btn" data-rim="deep">
+                    <span class="style-name">Deep Dish</span>
+                    <span class="style-desc">Solid dish style</span>
+                </button>
+                <button class="rim-btn" data-rim="wire">
+                    <span class="style-name">Wire</span>
+                    <span class="style-desc">16 thin wire spokes</span>
+                </button>
+                <button class="rim-btn" data-rim="petal">
+                    <span class="style-name">Petal</span>
+                    <span class="style-desc">Oval petal cutouts</span>
+                </button>
+                <button class="rim-btn" data-rim="multi">
+                    <span class="style-name">Multi</span>
+                    <span class="style-desc">12 spoke design</span>
+                </button>
+                <button class="rim-btn" data-rim="directional">
+                    <span class="style-name">Directional</span>
+                    <span class="style-desc">Swept spoke pattern</span>
+                </button>
+                <button class="rim-btn" data-rim="retro">
+                    <span class="style-name">Retro</span>
+                    <span class="style-desc">Classic hubcap look</span>
+                </button>
+                <button class="rim-btn" data-rim="split">
+                    <span class="style-name">Split</span>
+                    <span class="style-desc">Y-spoke design</span>
+                </button>
+                <button class="rim-btn" data-rim="forged">
+                    <span class="style-name">Forged</span>
+                    <span class="style-desc">Thick 7-spoke</span>
+                </button>
+                <button class="rim-btn" data-rim="beadlock">
+                    <span class="style-name">Beadlock</span>
+                    <span class="style-desc">Bolted rim ring</span>
+                </button>
+            </div>
+
+            <p class="section-label" style="margin-top:14px">Rim Color</p>
+            <div class="color-palette" id="rimPalette">
+                <button class="rim-swatch" data-rimcolor="" title="Default" style="background:linear-gradient(135deg,#CCC,#888);position:relative;">
+                    <span style="font-size:10px;color:#333;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">DEF</span>
+                </button>
+                <button class="rim-swatch" data-rimcolor="#FF0000" title="Red" style="background:#FF0000"></button>
+                <button class="rim-swatch" data-rimcolor="#FF8800" title="Orange" style="background:#FF8800"></button>
+                <button class="rim-swatch" data-rimcolor="#FFD700" title="Gold" style="background:#FFD700"></button>
+                <button class="rim-swatch" data-rimcolor="#00CC00" title="Green" style="background:#00CC00"></button>
+                <button class="rim-swatch" data-rimcolor="#00CCFF" title="Cyan" style="background:#00CCFF"></button>
+                <button class="rim-swatch" data-rimcolor="#0066FF" title="Blue" style="background:#0066FF"></button>
+                <button class="rim-swatch" data-rimcolor="#8800FF" title="Purple" style="background:#8800FF"></button>
+                <button class="rim-swatch" data-rimcolor="#FF00FF" title="Magenta" style="background:#FF00FF"></button>
+                <button class="rim-swatch" data-rimcolor="#FFFFFF" title="White" style="background:#FFFFFF"></button>
+                <button class="rim-swatch" data-rimcolor="#333333" title="Dark" style="background:#333333"></button>
+                <button class="rim-swatch" data-rimcolor="#DDDDDD" title="Chrome" style="background:#DDDDDD"></button>
+            </div>
+        </div>
+
+        <!-- ============ BESTIARY TAB ============ -->
+        <div id="tab-bestiary" class="tab-panel">
+            <div class="bestiary-category zombies">
+                <div class="bestiary-header">
+                    <span class="bestiary-header-icon">&#x1F9DF;</span>
+                    <span class="bestiary-header-title zombie-title">Zombies</span>
+                    <span class="bestiary-header-count">123 Types</span>
+                </div>
+                <div class="bestiary-section">
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A7A4A"></span>
+                    <span class="enemy-name">Walker</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 60 | PTS: 100</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8B4040"></span>
+                    <span class="enemy-name">Runner</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 180 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A5A3A"></span>
+                    <span class="enemy-name">Crawler</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 90 | PTS: 150</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A3A5A"></span>
+                    <span class="enemy-name">Tank</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 40 | PTS: 500</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8A5A2A"></span>
+                    <span class="enemy-name">Exploder</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 100 | PTS: 250</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A6A2A"></span>
+                    <span class="enemy-name">Spitter</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 40 | PTS: 175</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#664422"></span>
+                    <span class="enemy-name">Giant</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 25 | PTS: 300</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#AA3300"></span>
+                    <span class="enemy-name">Charger</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 60 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#667700"></span>
+                    <span class="enemy-name">Swarm</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 55 | PTS: 75</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#556633"></span>
+                    <span class="enemy-name">Bloater</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 30 | PTS: 350</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#AA4466"></span>
+                    <span class="enemy-name">Screamer</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 120 | PTS: 175</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A3A2A"></span>
+                    <span class="enemy-name">Brute</span>
+                    <span class="enemy-stats">HP: 6 | SPD: 35 | PTS: 400</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A3A4A"></span>
+                    <span class="enemy-name">Stalker</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 110 | PTS: 225</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#44AA22"></span>
+                    <span class="enemy-name">Acid Spewer</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 45 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#CCCCAA"></span>
+                    <span class="enemy-name">Skeleton</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 75 | PTS: 125</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6A4A6A"></span>
+                    <span class="enemy-name">Ghoul</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 85 | PTS: 175</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A4A3A"></span>
+                    <span class="enemy-name">Wendigo</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 130 | PTS: 300</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#7788AA"></span>
+                    <span class="enemy-name">Phantom</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 140 | PTS: 250</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#CC4400"></span>
+                    <span class="enemy-name">Inferno</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 80 | PTS: 225</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6688AA"></span>
+                    <span class="enemy-name">Frost</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 50 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#886644"></span>
+                    <span class="enemy-name">Mutant</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 70 | PTS: 275</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A4A6A"></span>
+                    <span class="enemy-name">Wraith</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 160 | PTS: 300</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A8A4A"></span>
+                    <span class="enemy-name">Leaper</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 150 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A2A2A"></span>
+                    <span class="enemy-name">Juggernaut</span>
+                    <span class="enemy-stats">HP: 8 | SPD: 20 | PTS: 600</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A5A2A"></span>
+                    <span class="enemy-name">Rotten</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 40 | PTS: 100</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8A7A5A"></span>
+                    <span class="enemy-name">Husk</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 150</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#7A2A2A"></span>
+                    <span class="enemy-name">Ravager</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 100 | PTS: 275</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2A2A3A"></span>
+                    <span class="enemy-name">Shade</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 130 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A6A2A"></span>
+                    <span class="enemy-name">Plague Bearer</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 45 | PTS: 250</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6A3A3A"></span>
+                    <span class="enemy-name">Howler</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 115 | PTS: 175</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A1A4A"></span>
+                    <span class="enemy-name">Necromancer</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 35 | PTS: 400</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#AA3333"></span>
+                    <span class="enemy-name">Skinless</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 90 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A4A3A"></span>
+                    <span class="enemy-name">Zombie Dog</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 150</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A3A2A"></span>
+                    <span class="enemy-name">Abomination</span>
+                    <span class="enemy-stats">HP: 7 | SPD: 25 | PTS: 500</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A7A3A"></span>
+                    <span class="enemy-name">Parasite</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 100 | PTS: 75</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A4A3A"></span>
+                    <span class="enemy-name">Revenant</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 60 | PTS: 325</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A3A2A"></span>
+                    <span class="enemy-name">Fast Crawler</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 140 | PTS: 175</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6A7A4A"></span>
+                    <span class="enemy-name">Bloated Runner</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 90 | PTS: 275</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#1A1A2A"></span>
+                    <span class="enemy-name">Shadow</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 155 | PTS: 225</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8A2A1A"></span>
+                    <span class="enemy-name">Berserker</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 120 | PTS: 350</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A4A3A"></span>
+                    <span class="enemy-name">Lurker</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 65 | PTS: 150</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#33AA33"></span>
+                    <span class="enemy-name">Toxic</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 200</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8A3A1A"></span>
+                    <span class="enemy-name">Hellhound</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 165 | PTS: 225</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8A8AAA"></span>
+                    <span class="enemy-name">Banshee</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 145 | PTS: 250</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A2A1A"></span>
+                    <span class="enemy-name">Colossus</span>
+                    <span class="enemy-stats">HP: 10 | SPD: 15 | PTS: 750</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#7A9A3A"></span>
+                    <span class="enemy-name">Spore</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 60 | PTS: 125</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#7A6A5A"></span>
+                    <span class="enemy-name">Mimic</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 80 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6A4A3A"></span>
+                    <span class="enemy-name">Worm</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 70 | PTS: 100</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6A8A4A"></span>
+                    <span class="enemy-name">Infected</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 95 | PTS: 125</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A3A5A"></span>
+                    <span class="enemy-name">Blight</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 50 | PTS: 175</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2A1A3A"></span>
+                    <span class="enemy-name">Harbinger</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 40 | PTS: 400</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A5A4A"></span>
+                    <span class="enemy-name">Deadeye</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 75 | PTS: 200</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5A6A5A"></span>
+                    <span class="enemy-name">Shambler</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 30 | PTS: 125</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8A3A3A"></span>
+                    <span class="enemy-name">Imp</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 135 | PTS: 150</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A3A3A"></span>
+                    <span class="enemy-name">Titan</span>
+                    <span class="enemy-stats">HP: 12 | SPD: 18 | PTS: 800</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6B1A5E"></span>
+                    <span class="enemy-name">Sprinter</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 160 | PTS: 120</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5C1A1A"></span>
+                    <span class="enemy-name">Dasher</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 175 | PTS: 110</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A0E4A"></span>
+                    <span class="enemy-name">Blur</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 180 | PTS: 130</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#800020"></span>
+                    <span class="enemy-name">Flash Zombie</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 150 | PTS: 150</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#551A8B"></span>
+                    <span class="enemy-name">Racer</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 125</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3D0C3D"></span>
+                    <span class="enemy-name">Bolt</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 178 | PTS: 135</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#660033"></span>
+                    <span class="enemy-name">Zippy</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 165 | PTS: 115</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4B0082"></span>
+                    <span class="enemy-name">Dart</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 140 | PTS: 160</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#722F37"></span>
+                    <span class="enemy-name">Streak</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 172 | PTS: 120</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5B0A42"></span>
+                    <span class="enemy-name">Whirlwind</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 135 | PTS: 155</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3C1053"></span>
+                    <span class="enemy-name">Zephyr</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 168 | PTS: 125</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#641E16"></span>
+                    <span class="enemy-name">Quickstep</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 155 | PTS: 115</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A235A"></span>
+                    <span class="enemy-name">Flicker</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 162 | PTS: 130</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5D0E0E"></span>
+                    <span class="enemy-name">Rush</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 130 | PTS: 145</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#370137"></span>
+                    <span class="enemy-name">Velocity</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 176 | PTS: 140</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4E0A3A"></span>
+                    <span class="enemy-name">Swift Ghoul</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 145 | PTS: 160</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2D0A0A"></span>
+                    <span class="enemy-name">Accelerant</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 158 | PTS: 110</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#520339"></span>
+                    <span class="enemy-name">Twitch</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 174 | PTS: 125</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#601060"></span>
+                    <span class="enemy-name">Jitter</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 142 | PTS: 155</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3B0A2B"></span>
+                    <span class="enemy-name">Scrambler</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 164 | PTS: 135</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3B2F2F"></span>
+                    <span class="enemy-name">Fortress</span>
+                    <span class="enemy-stats">HP: 8 | SPD: 18 | PTS: 500</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#556B2F"></span>
+                    <span class="enemy-name">Golem</span>
+                    <span class="enemy-stats">HP: 10 | SPD: 15 | PTS: 600</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2F4F2F"></span>
+                    <span class="enemy-name">Hulk</span>
+                    <span class="enemy-stats">HP: 7 | SPD: 25 | PTS: 400</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A3728"></span>
+                    <span class="enemy-name">Mammoth</span>
+                    <span class="enemy-stats">HP: 9 | SPD: 17 | PTS: 550</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#555555"></span>
+                    <span class="enemy-name">Bulwark</span>
+                    <span class="enemy-stats">HP: 6 | SPD: 30 | PTS: 350</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4F4F4F"></span>
+                    <span class="enemy-name">Monolith</span>
+                    <span class="enemy-stats">HP: 8 | SPD: 20 | PTS: 480</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3E2723"></span>
+                    <span class="enemy-name">Behemoth</span>
+                    <span class="enemy-stats">HP: 10 | SPD: 16 | PTS: 580</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#484848"></span>
+                    <span class="enemy-name">Ironclad</span>
+                    <span class="enemy-stats">HP: 7 | SPD: 22 | PTS: 420</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2E2E1F"></span>
+                    <span class="enemy-name">Siegebreaker</span>
+                    <span class="enemy-stats">HP: 6 | SPD: 28 | PTS: 320</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3D3D1F"></span>
+                    <span class="enemy-name">Rampart</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 35 | PTS: 280</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4B3621"></span>
+                    <span class="enemy-name">Warden</span>
+                    <span class="enemy-stats">HP: 8 | SPD: 19 | PTS: 500</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#303030"></span>
+                    <span class="enemy-name">Bulkhead</span>
+                    <span class="enemy-stats">HP: 9 | SPD: 18 | PTS: 540</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3B3B3B"></span>
+                    <span class="enemy-name">Anvil</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 38 | PTS: 260</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2C3E2C"></span>
+                    <span class="enemy-name">Bastion</span>
+                    <span class="enemy-stats">HP: 7 | SPD: 24 | PTS: 400</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#505040"></span>
+                    <span class="enemy-name">Stoneguard</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 32 | PTS: 300</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#FF4500"></span>
+                    <span class="enemy-name">Detonator</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 200</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#FF8C00"></span>
+                    <span class="enemy-name">Combustor</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 45 | PTS: 230</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#FFD700"></span>
+                    <span class="enemy-name">Boomkin</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 65 | PTS: 160</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#CC3300"></span>
+                    <span class="enemy-name">Blast Walker</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 50 | PTS: 190</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#FF6600"></span>
+                    <span class="enemy-name">Volatile</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 70 | PTS: 170</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#FF2200"></span>
+                    <span class="enemy-name">Kamikaze</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 68 | PTS: 150</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#B22222"></span>
+                    <span class="enemy-name">Napalm</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 42 | PTS: 250</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#E25822"></span>
+                    <span class="enemy-name">Powder Keg</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 48 | PTS: 210</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#CC5500"></span>
+                    <span class="enemy-name">Fuse Corpse</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 40 | PTS: 240</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#E23D28"></span>
+                    <span class="enemy-name">Eruption</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 58 | PTS: 185</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6B8E23"></span>
+                    <span class="enemy-name">Mite</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 85 | PTS: 55</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#ADFF2F"></span>
+                    <span class="enemy-name">Gnat</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 95 | PTS: 60</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#228B22"></span>
+                    <span class="enemy-name">Flea</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 100 | PTS: 50</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#556B2F"></span>
+                    <span class="enemy-name">Tick</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 78 | PTS: 65</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#BDB76B"></span>
+                    <span class="enemy-name">Grub</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 72 | PTS: 70</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#9ACD32"></span>
+                    <span class="enemy-name">Larva</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 68 | PTS: 75</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#66CD00"></span>
+                    <span class="enemy-name">Nibbler</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 90 | PTS: 55</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#CDCD00"></span>
+                    <span class="enemy-name">Pest</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 88 | PTS: 60</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3CB371"></span>
+                    <span class="enemy-name">Speck</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 98 | PTS: 50</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#00CD00"></span>
+                    <span class="enemy-name">Skitter</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 82 | PTS: 65</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4B0082"></span>
+                    <span class="enemy-name">Dread Knight</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 50 | PTS: 300</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3C0050"></span>
+                    <span class="enemy-name">Grave Lord</span>
+                    <span class="enemy-stats">HP: 6 | SPD: 42 | PTS: 340</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#660033"></span>
+                    <span class="enemy-name">Doom Walker</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 60 | PTS: 250</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#800020"></span>
+                    <span class="enemy-name">War Fiend</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 55 | PTS: 280</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8B0000"></span>
+                    <span class="enemy-name">Crimson Reaper</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 65 | PTS: 240</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#1A0033"></span>
+                    <span class="enemy-name">Voidwalker</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 48 | PTS: 310</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2C003E"></span>
+                    <span class="enemy-name">Nightblade</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 70 | PTS: 220</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#660000"></span>
+                    <span class="enemy-name">Blood Warden</span>
+                    <span class="enemy-stats">HP: 6 | SPD: 45 | PTS: 350</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#520035"></span>
+                    <span class="enemy-name">Soul Flayer</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 58 | PTS: 260</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3D0028"></span>
+                    <span class="enemy-name">Tomb Sentinel</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 52 | PTS: 290</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A003D"></span>
+                    <span class="enemy-name">Plague Knight</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 62 | PTS: 240</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#290029"></span>
+                    <span class="enemy-name">Death Herald</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 46 | PTS: 310</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#550011"></span>
+                    <span class="enemy-name">Grim Captain</span>
+                    <span class="enemy-stats">HP: 6 | SPD: 40 | PTS: 340</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3B003B"></span>
+                    <span class="enemy-name">Ashen Knight</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 68 | PTS: 210</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#580022"></span>
+                    <span class="enemy-name">Dusk Marauder</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 56 | PTS: 265</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#6E6E6E"></span>
+                    <span class="enemy-name">Ironhide</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 40 | PTS: 280</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#CC0000"></span>
+                    <span class="enemy-name">Rage Beast</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 65 | PTS: 220</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#FF4500"></span>
+                    <span class="enemy-name">Bomb Fiend</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 200</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2F4F4F"></span>
+                    <span class="enemy-name">Shield Bearer</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 35 | PTS: 320</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#FF3300"></span>
+                    <span class="enemy-name">Fury Bomb</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 70 | PTS: 195</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#444433"></span>
+                    <span class="enemy-name">Death Shell</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 30 | PTS: 350</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#5B0000"></span>
+                    <span class="enemy-name">Berserk Tank</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 38 | PTS: 380</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#B0C4DE"></span>
+                    <span class="enemy-name">Mirror Wraith</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 75 | PTS: 210</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#7CFC00"></span>
+                    <span class="enemy-name">Noxious</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 50 | PTS: 250</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#333366"></span>
+                    <span class="enemy-name">Blitz Guard</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 60 | PTS: 275</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8B4513"></span>
+                    <span class="enemy-name">Walking Mine</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 45 | PTS: 190</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3C3C3C"></span>
+                    <span class="enemy-name">Juggernaut Elite</span>
+                    <span class="enemy-stats">HP: 5 | SPD: 32 | PTS: 400</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#006400"></span>
+                    <span class="enemy-name">Venomous</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 62 | PTS: 230</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A4A4A"></span>
+                    <span class="enemy-name">Sentinel</span>
+                    <span class="enemy-stats">HP: 4 | SPD: 42 | PTS: 300</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#8B008B"></span>
+                    <span class="enemy-name">Chaos Runner</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 80 | PTS: 175</span>
+                    <span class="enemy-tag">Explodes</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3A3A2A"></span>
+                    <span class="enemy-name">Mountain King</span>
+                    <span class="enemy-stats">HP: 12 | SPD: 12 | PTS: 800</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2B2B3B"></span>
+                    <span class="enemy-name">Doom Titan</span>
+                    <span class="enemy-stats">HP: 10 | SPD: 15 | PTS: 700</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#333322"></span>
+                    <span class="enemy-name">Overlord</span>
+                    <span class="enemy-stats">HP: 11 | SPD: 13 | PTS: 750</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#1F3B3B"></span>
+                    <span class="enemy-name">Leviathan</span>
+                    <span class="enemy-stats">HP: 9 | SPD: 18 | PTS: 600</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3D2B1F"></span>
+                    <span class="enemy-name">Dread Giant</span>
+                    <span class="enemy-stats">HP: 8 | SPD: 22 | PTS: 520</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#1A1A2E"></span>
+                    <span class="enemy-name">World Ender</span>
+                    <span class="enemy-stats">HP: 12 | SPD: 10 | PTS: 780</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#D2B48C"></span>
+                    <span class="enemy-name">Bone Colossus</span>
+                    <span class="enemy-stats">HP: 10 | SPD: 14 | PTS: 680</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2B3D4E"></span>
+                    <span class="enemy-name">Megalodon</span>
+                    <span class="enemy-stats">HP: 7 | SPD: 25 | PTS: 480</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2E2E20"></span>
+                    <span class="enemy-name">Titan Lord</span>
+                    <span class="enemy-stats">HP: 11 | SPD: 12 | PTS: 740</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2A2A2A"></span>
+                    <span class="enemy-name">Ancient One</span>
+                    <span class="enemy-stats">HP: 6 | SPD: 28 | PTS: 420</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3B2410"></span>
+                    <span class="enemy-name">Zombie Bear</span>
+                    <span class="enemy-stats">HP: 3 | SPD: 80 | PTS: 300</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#1A1A1A"></span>
+                    <span class="enemy-name">Zombie Crow</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 125</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#4A3B2A"></span>
+                    <span class="enemy-name">Zombie Rat</span>
+                    <span class="enemy-stats">HP: 1 | SPD: 140 | PTS: 150</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#2E4E2E"></span>
+                    <span class="enemy-name">Zombie Snake</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 100 | PTS: 175</span>
+                </div>
+                <div class="enemy-card">
+                    <span class="enemy-swatch" style="background:#3D3D3D"></span>
+                    <span class="enemy-name">Zombie Wolf</span>
+                    <span class="enemy-stats">HP: 2 | SPD: 160 | PTS: 250</span>
+                </div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A4A5A"></span><span class="enemy-name">Drowned Sailor</span><span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 190</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A3A1A"></span><span class="enemy-name">Swamp Thing</span><span class="enemy-stats">HP: 4 | SPD: 35 | PTS: 340</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6A3A4A"></span><span class="enemy-name">Coral Zombie</span><span class="enemy-stats">HP: 3 | SPD: 45 | PTS: 270</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A3A5A"></span><span class="enemy-name">Tide Walker</span><span class="enemy-stats">HP: 1 | SPD: 120 | PTS: 210</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#0A2A3A"></span><span class="enemy-name">Deep One</span><span class="enemy-stats">HP: 5 | SPD: 30 | PTS: 380</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A4A4A"></span><span class="enemy-name">Ash Wraith</span><span class="enemy-stats">HP: 1 | SPD: 140 | PTS: 220</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A1A0A"></span><span class="enemy-name">Magma Zombie</span><span class="enemy-stats">HP: 4 | SPD: 40 | PTS: 350</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A3A5A"></span><span class="enemy-name">Storm Corpse</span><span class="enemy-stats">HP: 2 | SPD: 105 | PTS: 240</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A6A8A"></span><span class="enemy-name">Frost Crawler</span><span class="enemy-stats">HP: 2 | SPD: 85 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A7A5A"></span><span class="enemy-name">Dust Devil</span><span class="enemy-stats">HP: 1 | SPD: 165 | PTS: 230</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A7A5A"></span><span class="enemy-name">Mummy Lord</span><span class="enemy-stats">HP: 5 | SPD: 25 | PTS: 400</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AA8A2A"></span><span class="enemy-name">Pharaoh's Guard</span><span class="enemy-stats">HP: 3 | SPD: 50 | PTS: 310</span><span class="enemy-tag">Shield</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6A2A2A"></span><span class="enemy-name">Roman Undead</span><span class="enemy-stats">HP: 3 | SPD: 65 | PTS: 290</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A4A5A"></span><span class="enemy-name">Viking Draugr</span><span class="enemy-stats">HP: 4 | SPD: 55 | PTS: 330</span><span class="enemy-tag">Enraged</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A5A2A"></span><span class="enemy-name">Terracotta Warrior</span><span class="enemy-stats">HP: 6 | SPD: 20 | PTS: 420</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A5A2A"></span><span class="enemy-name">Spore Mother</span><span class="enemy-stats">HP: 3 | SPD: 30 | PTS: 300</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A6A1A"></span><span class="enemy-name">Acid Blood</span><span class="enemy-stats">HP: 2 | SPD: 100 | PTS: 250</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A5A4A"></span><span class="enemy-name">Bone Grafter</span><span class="enemy-stats">HP: 4 | SPD: 45 | PTS: 340</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A2A4A"></span><span class="enemy-name">Chimera Corpse</span><span class="enemy-stats">HP: 3 | SPD: 80 | PTS: 310</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#0A0A1A"></span><span class="enemy-name">Night Stalker</span><span class="enemy-stats">HP: 2 | SPD: 135 | PTS: 260</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A2A1A"></span><span class="enemy-name">Grave Lurker</span><span class="enemy-stats">HP: 2 | SPD: 70 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6A6A7A"></span><span class="enemy-name">Fog Creeper</span><span class="enemy-stats">HP: 1 | SPD: 110 | PTS: 190</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A2A3A"></span><span class="enemy-name">Phantom Drifter</span><span class="enemy-stats">HP: 1 | SPD: 155 | PTS: 240</span></div>
+            </div>
+            </div>
+
+            <div class="bestiary-category bosses-zombie">
+                <div class="bestiary-header">
+                    <span class="bestiary-header-icon">&#x1F451;</span>
+                    <span class="bestiary-header-title zombie-boss-title">Zombie Bosses</span>
+                    <span class="bestiary-header-count">5 Bosses</span>
+                </div>
+                <div class="bestiary-section">
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#2A0A0A"></span><span class="enemy-name">The Horde King</span><span class="enemy-stats">HP: 50 | SPD: 40 | PTS: 5000</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#3A4A2A"></span><span class="enemy-name">Plague Mother</span><span class="enemy-stats">HP: 40 | SPD: 30 | PTS: 4500</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#E8E0D0"></span><span class="enemy-name">Bone Titan</span><span class="enemy-stats">HP: 80 | SPD: 20 | PTS: 7000</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#1A1A2A"></span><span class="enemy-name">Death Knight Lord</span><span class="enemy-stats">HP: 60 | SPD: 50 | PTS: 6000</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#3A5A3A"></span><span class="enemy-name">Zombie Hydra</span><span class="enemy-stats">HP: 100 | SPD: 15 | PTS: 10000</span><span class="enemy-tag">BOSS</span></div>
+                </div>
+            </div>
+
+            <div class="bestiary-category cyborgs">
+                <div class="bestiary-header">
+                    <span class="bestiary-header-icon">&#x1F916;</span>
+                    <span class="bestiary-header-title cyborg-title">Cyborgs</span>
+                    <span class="bestiary-header-count">157 Types</span>
+                </div>
+                <div class="bestiary-section">
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#006699"></span><span class="enemy-name">Drone</span><span class="enemy-stats">HP: 1 | SPD: 70 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#228822"></span><span class="enemy-name">Scout</span><span class="enemy-stats">HP: 1 | SPD: 90 | PTS: 100</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#666666"></span><span class="enemy-name">Spider Bot</span><span class="enemy-stats">HP: 2 | SPD: 45 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AA2200"></span><span class="enemy-name">Mech</span><span class="enemy-stats">HP: 5 | SPD: 30 | PTS: 350</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AAAA00"></span><span class="enemy-name">EMP Bot</span><span class="enemy-stats">HP: 2 | SPD: 50 | PTS: 200</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#336699"></span><span class="enemy-name">Sentinel</span><span class="enemy-stats">HP: 1 | SPD: 60 | PTS: 100</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#885544"></span><span class="enemy-name">Sprinter</span><span class="enemy-stats">HP: 1 | SPD: 180 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#445566"></span><span class="enemy-name">Crawler Bot</span><span class="enemy-stats">HP: 1 | SPD: 90 | PTS: 150</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#334455"></span><span class="enemy-name">Heavy Mech</span><span class="enemy-stats">HP: 3 | SPD: 40 | PTS: 500</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#886633"></span><span class="enemy-name">Detonator</span><span class="enemy-stats">HP: 1 | SPD: 100 | PTS: 250</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#226622"></span><span class="enemy-name">Acid Turret</span><span class="enemy-stats">HP: 2 | SPD: 40 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#554433"></span><span class="enemy-name">Titan Bot</span><span class="enemy-stats">HP: 5 | SPD: 25 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#993300"></span><span class="enemy-name">Blitz Bot</span><span class="enemy-stats">HP: 2 | SPD: 60 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#556600"></span><span class="enemy-name">Nano Swarm</span><span class="enemy-stats">HP: 1 | SPD: 55 | PTS: 75</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#445533"></span><span class="enemy-name">Bomb Bot</span><span class="enemy-stats">HP: 4 | SPD: 30 | PTS: 350</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#884466"></span><span class="enemy-name">Siren Bot</span><span class="enemy-stats">HP: 1 | SPD: 120 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A3A3A"></span><span class="enemy-name">Enforcer</span><span class="enemy-stats">HP: 6 | SPD: 35 | PTS: 400</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A2A3A"></span><span class="enemy-name">Stealth Bot</span><span class="enemy-stats">HP: 2 | SPD: 110 | PTS: 225</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#33AA33"></span><span class="enemy-name">Plasma Bot</span><span class="enemy-stats">HP: 2 | SPD: 45 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AAAAAA"></span><span class="enemy-name">Frame Bot</span><span class="enemy-stats">HP: 1 | SPD: 75 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#554466"></span><span class="enemy-name">Glitch Bot</span><span class="enemy-stats">HP: 2 | SPD: 85 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#443333"></span><span class="enemy-name">Predator</span><span class="enemy-stats">HP: 3 | SPD: 130 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5577AA"></span><span class="enemy-name">Phase Bot</span><span class="enemy-stats">HP: 1 | SPD: 140 | PTS: 250</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#CC4400"></span><span class="enemy-name">Plasma Core</span><span class="enemy-stats">HP: 2 | SPD: 80 | PTS: 225</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4466AA"></span><span class="enemy-name">Cryo Bot</span><span class="enemy-stats">HP: 2 | SPD: 50 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#775544"></span><span class="enemy-name">Mutant Bot</span><span class="enemy-stats">HP: 3 | SPD: 70 | PTS: 275</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#33335A"></span><span class="enemy-name">Ghost Bot</span><span class="enemy-stats">HP: 1 | SPD: 160 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#448833"></span><span class="enemy-name">Jump Bot</span><span class="enemy-stats">HP: 1 | SPD: 150 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A2A2A"></span><span class="enemy-name">Siege Bot</span><span class="enemy-stats">HP: 8 | SPD: 20 | PTS: 600</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#775533"></span><span class="enemy-name">Rust Bot</span><span class="enemy-stats">HP: 1 | SPD: 40 | PTS: 100</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#887766"></span><span class="enemy-name">Shell Bot</span><span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 150</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#662222"></span><span class="enemy-name">Assault Bot</span><span class="enemy-stats">HP: 3 | SPD: 100 | PTS: 275</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A1A2A"></span><span class="enemy-name">Shadow Bot</span><span class="enemy-stats">HP: 1 | SPD: 130 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#446622"></span><span class="enemy-name">Virus Bot</span><span class="enemy-stats">HP: 3 | SPD: 45 | PTS: 250</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#553333"></span><span class="enemy-name">Alarm Bot</span><span class="enemy-stats">HP: 1 | SPD: 115 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#221144"></span><span class="enemy-name">Hacker Bot</span><span class="enemy-stats">HP: 4 | SPD: 35 | PTS: 400</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AA3333"></span><span class="enemy-name">Exposed Bot</span><span class="enemy-stats">HP: 2 | SPD: 90 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#445566"></span><span class="enemy-name">Robo Dog</span><span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 150</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#332211"></span><span class="enemy-name">Omega Bot</span><span class="enemy-stats">HP: 7 | SPD: 25 | PTS: 500</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#447733"></span><span class="enemy-name">Nano Bug</span><span class="enemy-stats">HP: 1 | SPD: 100 | PTS: 75</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#333322"></span><span class="enemy-name">Revive Bot</span><span class="enemy-stats">HP: 4 | SPD: 60 | PTS: 325</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#443322"></span><span class="enemy-name">Speed Crawler</span><span class="enemy-stats">HP: 1 | SPD: 140 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#556633"></span><span class="enemy-name">Overload Bot</span><span class="enemy-stats">HP: 3 | SPD: 90 | PTS: 275</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#111122"></span><span class="enemy-name">Camo Bot</span><span class="enemy-stats">HP: 1 | SPD: 155 | PTS: 225</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#771111"></span><span class="enemy-name">Rage Bot</span><span class="enemy-stats">HP: 3 | SPD: 120 | PTS: 350</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#224422"></span><span class="enemy-name">Ambush Bot</span><span class="enemy-stats">HP: 2 | SPD: 65 | PTS: 150</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#228822"></span><span class="enemy-name">Hazard Bot</span><span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 200</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#772211"></span><span class="enemy-name">War Hound</span><span class="enemy-stats">HP: 2 | SPD: 165 | PTS: 225</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#667799"></span><span class="enemy-name">Sonic Bot</span><span class="enemy-stats">HP: 1 | SPD: 145 | PTS: 250</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#221111"></span><span class="enemy-name">Colossus Bot</span><span class="enemy-stats">HP: 10 | SPD: 15 | PTS: 750</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#557722"></span><span class="enemy-name">Mine Bot</span><span class="enemy-stats">HP: 1 | SPD: 60 | PTS: 125</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#665544"></span><span class="enemy-name">Decoy Bot</span><span class="enemy-stats">HP: 2 | SPD: 80 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#554433"></span><span class="enemy-name">Snake Bot</span><span class="enemy-stats">HP: 1 | SPD: 70 | PTS: 100</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#447733"></span><span class="enemy-name">Corrupted</span><span class="enemy-stats">HP: 1 | SPD: 95 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#443355"></span><span class="enemy-name">Decay Bot</span><span class="enemy-stats">HP: 2 | SPD: 50 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#110022"></span><span class="enemy-name">Herald Bot</span><span class="enemy-stats">HP: 5 | SPD: 40 | PTS: 400</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#444433"></span><span class="enemy-name">Sniper Bot</span><span class="enemy-stats">HP: 2 | SPD: 75 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#445544"></span><span class="enemy-name">Slow Bot</span><span class="enemy-stats">HP: 2 | SPD: 30 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#772233"></span><span class="enemy-name">Mini Bot</span><span class="enemy-stats">HP: 1 | SPD: 135 | PTS: 150</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#332233"></span><span class="enemy-name">Mega Bot</span><span class="enemy-stats">HP: 12 | SPD: 18 | PTS: 800</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#888888"></span><span class="enemy-name">Cyber Sprinter</span><span class="enemy-stats">HP: 1 | SPD: 160 | PTS: 120</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#777777"></span><span class="enemy-name">Mech Dasher</span><span class="enemy-stats">HP: 1 | SPD: 175 | PTS: 110</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#999999"></span><span class="enemy-name">Cyber Blur</span><span class="enemy-stats">HP: 1 | SPD: 180 | PTS: 130</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A8A8A"></span><span class="enemy-name">Robo Flash</span><span class="enemy-stats">HP: 2 | SPD: 150 | PTS: 150</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7A7A7A"></span><span class="enemy-name">Techno Racer</span><span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#909090"></span><span class="enemy-name">Cyber Bolt</span><span class="enemy-stats">HP: 1 | SPD: 178 | PTS: 135</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#858585"></span><span class="enemy-name">Mech Zippy</span><span class="enemy-stats">HP: 1 | SPD: 165 | PTS: 115</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7E7E7E"></span><span class="enemy-name">Robo Dart</span><span class="enemy-stats">HP: 2 | SPD: 140 | PTS: 160</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#929292"></span><span class="enemy-name">Auto Streak</span><span class="enemy-stats">HP: 1 | SPD: 172 | PTS: 120</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6E6E6E"></span><span class="enemy-name">Techno Whirlwind</span><span class="enemy-stats">HP: 2 | SPD: 135 | PTS: 155</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#808080"></span><span class="enemy-name">Cyber Zephyr</span><span class="enemy-stats">HP: 1 | SPD: 168 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#969696"></span><span class="enemy-name">Mech Quickstep</span><span class="enemy-stats">HP: 1 | SPD: 155 | PTS: 115</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8C8C8C"></span><span class="enemy-name">Robo Flicker</span><span class="enemy-stats">HP: 1 | SPD: 162 | PTS: 130</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#747474"></span><span class="enemy-name">Auto Rush</span><span class="enemy-stats">HP: 2 | SPD: 130 | PTS: 145</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#9A9A9A"></span><span class="enemy-name">Techno Velocity</span><span class="enemy-stats">HP: 1 | SPD: 176 | PTS: 140</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#868686"></span><span class="enemy-name">Cyber Swift</span><span class="enemy-stats">HP: 2 | SPD: 145 | PTS: 160</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7B7B7B"></span><span class="enemy-name">Mech Accelerant</span><span class="enemy-stats">HP: 1 | SPD: 158 | PTS: 110</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8F8F8F"></span><span class="enemy-name">Robo Twitch</span><span class="enemy-stats">HP: 1 | SPD: 174 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#838383"></span><span class="enemy-name">Auto Jitter</span><span class="enemy-stats">HP: 2 | SPD: 142 | PTS: 155</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#949494"></span><span class="enemy-name">Techno Scrambler</span><span class="enemy-stats">HP: 1 | SPD: 164 | PTS: 135</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#707070"></span><span class="enemy-name">Cyber Fortress</span><span class="enemy-stats">HP: 8 | SPD: 18 | PTS: 500</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#666666"></span><span class="enemy-name">Mech Golem</span><span class="enemy-stats">HP: 10 | SPD: 15 | PTS: 600</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7C7C7C"></span><span class="enemy-name">Robo Hulk</span><span class="enemy-stats">HP: 7 | SPD: 25 | PTS: 400</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#686868"></span><span class="enemy-name">Auto Mammoth</span><span class="enemy-stats">HP: 9 | SPD: 17 | PTS: 550</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8E8E8E"></span><span class="enemy-name">Techno Bulwark</span><span class="enemy-stats">HP: 6 | SPD: 30 | PTS: 350</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#757575"></span><span class="enemy-name">Cyber Monolith</span><span class="enemy-stats">HP: 8 | SPD: 20 | PTS: 480</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6B6B6B"></span><span class="enemy-name">Mech Behemoth</span><span class="enemy-stats">HP: 10 | SPD: 16 | PTS: 580</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#828282"></span><span class="enemy-name">Robo Ironclad</span><span class="enemy-stats">HP: 7 | SPD: 22 | PTS: 420</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#909090"></span><span class="enemy-name">Auto Siegebreaker</span><span class="enemy-stats">HP: 6 | SPD: 28 | PTS: 320</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#989898"></span><span class="enemy-name">Techno Rampart</span><span class="enemy-stats">HP: 5 | SPD: 35 | PTS: 280</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6F6F6F"></span><span class="enemy-name">Cyber Warden</span><span class="enemy-stats">HP: 8 | SPD: 19 | PTS: 500</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#737373"></span><span class="enemy-name">Mech Bulkhead</span><span class="enemy-stats">HP: 9 | SPD: 18 | PTS: 540</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#A0A0A0"></span><span class="enemy-name">Robo Anvil</span><span class="enemy-stats">HP: 4 | SPD: 38 | PTS: 260</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7A7A7A"></span><span class="enemy-name">Auto Bastion</span><span class="enemy-stats">HP: 7 | SPD: 24 | PTS: 400</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8B8B8B"></span><span class="enemy-name">Techno Stoneguard</span><span class="enemy-stats">HP: 5 | SPD: 32 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#888888"></span><span class="enemy-name">Cyber Detonator</span><span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 200</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7D7D7D"></span><span class="enemy-name">Mech Combustor</span><span class="enemy-stats">HP: 3 | SPD: 45 | PTS: 230</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#939393"></span><span class="enemy-name">Robo Boomkin</span><span class="enemy-stats">HP: 1 | SPD: 65 | PTS: 160</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#767676"></span><span class="enemy-name">Auto Blaster</span><span class="enemy-stats">HP: 2 | SPD: 50 | PTS: 190</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A8A8A"></span><span class="enemy-name">Techno Volatile</span><span class="enemy-stats">HP: 1 | SPD: 70 | PTS: 170</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#959595"></span><span class="enemy-name">Cyber Kamikaze</span><span class="enemy-stats">HP: 1 | SPD: 68 | PTS: 150</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6C6C6C"></span><span class="enemy-name">Mech Napalm</span><span class="enemy-stats">HP: 3 | SPD: 42 | PTS: 250</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#818181"></span><span class="enemy-name">Robo Powder Keg</span><span class="enemy-stats">HP: 2 | SPD: 48 | PTS: 210</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#747474"></span><span class="enemy-name">Auto Fuse</span><span class="enemy-stats">HP: 3 | SPD: 40 | PTS: 240</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8E8E8E"></span><span class="enemy-name">Techno Eruption</span><span class="enemy-stats">HP: 2 | SPD: 58 | PTS: 185</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#999999"></span><span class="enemy-name">Cyber Mite</span><span class="enemy-stats">HP: 1 | SPD: 85 | PTS: 55</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8D8D8D"></span><span class="enemy-name">Mech Gnat</span><span class="enemy-stats">HP: 1 | SPD: 95 | PTS: 60</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#A2A2A2"></span><span class="enemy-name">Robo Flea</span><span class="enemy-stats">HP: 1 | SPD: 100 | PTS: 50</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7F7F7F"></span><span class="enemy-name">Auto Tick</span><span class="enemy-stats">HP: 1 | SPD: 78 | PTS: 65</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#969696"></span><span class="enemy-name">Techno Grub</span><span class="enemy-stats">HP: 1 | SPD: 72 | PTS: 70</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8B8B8B"></span><span class="enemy-name">Cyber Larva</span><span class="enemy-stats">HP: 1 | SPD: 68 | PTS: 75</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#A5A5A5"></span><span class="enemy-name">Mech Nibbler</span><span class="enemy-stats">HP: 1 | SPD: 90 | PTS: 55</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#797979"></span><span class="enemy-name">Robo Pest</span><span class="enemy-stats">HP: 1 | SPD: 88 | PTS: 60</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#9E9E9E"></span><span class="enemy-name">Auto Speck</span><span class="enemy-stats">HP: 1 | SPD: 98 | PTS: 50</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#868686"></span><span class="enemy-name">Techno Skitter</span><span class="enemy-stats">HP: 1 | SPD: 82 | PTS: 65</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#777777"></span><span class="enemy-name">Cyber Dread Knight</span><span class="enemy-stats">HP: 5 | SPD: 50 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6D6D6D"></span><span class="enemy-name">Mech Grave Lord</span><span class="enemy-stats">HP: 6 | SPD: 42 | PTS: 340</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A8A8A"></span><span class="enemy-name">Robo Doom Walker</span><span class="enemy-stats">HP: 4 | SPD: 60 | PTS: 250</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7B7B7B"></span><span class="enemy-name">Auto War Fiend</span><span class="enemy-stats">HP: 5 | SPD: 55 | PTS: 280</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#939393"></span><span class="enemy-name">Techno Crimson</span><span class="enemy-stats">HP: 4 | SPD: 65 | PTS: 240</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#727272"></span><span class="enemy-name">Cyber Voidwalker</span><span class="enemy-stats">HP: 5 | SPD: 48 | PTS: 310</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#858585"></span><span class="enemy-name">Mech Nightblade</span><span class="enemy-stats">HP: 3 | SPD: 70 | PTS: 220</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6A6A6A"></span><span class="enemy-name">Robo Blood Warden</span><span class="enemy-stats">HP: 6 | SPD: 45 | PTS: 350</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8F8F8F"></span><span class="enemy-name">Auto Soul Flayer</span><span class="enemy-stats">HP: 4 | SPD: 58 | PTS: 260</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7E7E7E"></span><span class="enemy-name">Techno Tomb Sentinel</span><span class="enemy-stats">HP: 5 | SPD: 52 | PTS: 290</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#909090"></span><span class="enemy-name">Cyber Plague Knight</span><span class="enemy-stats">HP: 4 | SPD: 62 | PTS: 240</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6E6E6E"></span><span class="enemy-name">Mech Death Herald</span><span class="enemy-stats">HP: 5 | SPD: 46 | PTS: 310</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#757575"></span><span class="enemy-name">Robo Grim Captain</span><span class="enemy-stats">HP: 6 | SPD: 40 | PTS: 340</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#9B9B9B"></span><span class="enemy-name">Auto Ashen Knight</span><span class="enemy-stats">HP: 3 | SPD: 68 | PTS: 210</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#838383"></span><span class="enemy-name">Techno Dusk Marauder</span><span class="enemy-stats">HP: 4 | SPD: 56 | PTS: 265</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7A7A7A"></span><span class="enemy-name">Cyber Ironhide</span><span class="enemy-stats">HP: 4 | SPD: 40 | PTS: 280</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8C8C8C"></span><span class="enemy-name">Mech Rage Beast</span><span class="enemy-stats">HP: 3 | SPD: 65 | PTS: 220</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#959595"></span><span class="enemy-name">Robo Bomb Fiend</span><span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 200</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6C6C6C"></span><span class="enemy-name">Auto Shield Bearer</span><span class="enemy-stats">HP: 5 | SPD: 35 | PTS: 320</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#A0A0A0"></span><span class="enemy-name">Techno Fury Bomb</span><span class="enemy-stats">HP: 2 | SPD: 70 | PTS: 195</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#717171"></span><span class="enemy-name">Cyber Death Shell</span><span class="enemy-stats">HP: 4 | SPD: 30 | PTS: 350</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#676767"></span><span class="enemy-name">Mech Berserk Tank</span><span class="enemy-stats">HP: 5 | SPD: 38 | PTS: 380</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AAAAAA"></span><span class="enemy-name">Robo Mirror Wraith</span><span class="enemy-stats">HP: 2 | SPD: 75 | PTS: 210</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#808080"></span><span class="enemy-name">Auto Noxious</span><span class="enemy-stats">HP: 3 | SPD: 50 | PTS: 250</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8E8E8E"></span><span class="enemy-name">Techno Blitz Guard</span><span class="enemy-stats">HP: 4 | SPD: 60 | PTS: 275</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#767676"></span><span class="enemy-name">Cyber Walking Mine</span><span class="enemy-stats">HP: 2 | SPD: 45 | PTS: 190</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#696969"></span><span class="enemy-name">Mech Juggernaut</span><span class="enemy-stats">HP: 5 | SPD: 32 | PTS: 400</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#929292"></span><span class="enemy-name">Robo Venomous</span><span class="enemy-stats">HP: 3 | SPD: 62 | PTS: 230</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7D7D7D"></span><span class="enemy-name">Auto Sentinel</span><span class="enemy-stats">HP: 4 | SPD: 42 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#9C9C9C"></span><span class="enemy-name">Techno Chaos Runner</span><span class="enemy-stats">HP: 2 | SPD: 80 | PTS: 175</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6A6A6A"></span><span class="enemy-name">Cyber Mountain King</span><span class="enemy-stats">HP: 12 | SPD: 12 | PTS: 800</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#757575"></span><span class="enemy-name">Mech Doom Titan</span><span class="enemy-stats">HP: 10 | SPD: 15 | PTS: 700</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6E6E6E"></span><span class="enemy-name">Robo Overlord</span><span class="enemy-stats">HP: 11 | SPD: 13 | PTS: 750</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#808080"></span><span class="enemy-name">Auto Leviathan</span><span class="enemy-stats">HP: 9 | SPD: 18 | PTS: 600</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7A7A7A"></span><span class="enemy-name">Techno Dread Giant</span><span class="enemy-stats">HP: 8 | SPD: 22 | PTS: 520</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#666666"></span><span class="enemy-name">Cyber World Ender</span><span class="enemy-stats">HP: 12 | SPD: 10 | PTS: 780</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A8A8A"></span><span class="enemy-name">Mech Bone Colossus</span><span class="enemy-stats">HP: 10 | SPD: 14 | PTS: 680</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#949494"></span><span class="enemy-name">Robo Megalodon</span><span class="enemy-stats">HP: 7 | SPD: 25 | PTS: 480</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#717171"></span><span class="enemy-name">Auto Titan Lord</span><span class="enemy-stats">HP: 11 | SPD: 12 | PTS: 740</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#878787"></span><span class="enemy-name">Techno Ancient One</span><span class="enemy-stats">HP: 6 | SPD: 28 | PTS: 420</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#7E7E7E"></span><span class="enemy-name">Cyber Bear</span><span class="enemy-stats">HP: 3 | SPD: 80 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#909090"></span><span class="enemy-name">Mech Crow</span><span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 125</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#858585"></span><span class="enemy-name">Robo Rat</span><span class="enemy-stats">HP: 1 | SPD: 140 | PTS: 150</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#9A9A9A"></span><span class="enemy-name">Auto Snake</span><span class="enemy-stats">HP: 2 | SPD: 100 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#737373"></span><span class="enemy-name">Techno Wolf</span><span class="enemy-stats">HP: 2 | SPD: 160 | PTS: 250</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A6A7A"></span><span class="enemy-name">Hawk Drone</span><span class="enemy-stats">HP: 1 | SPD: 180 | PTS: 175</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AAAA00"></span><span class="enemy-name">Wasp Bot</span><span class="enemy-stats">HP: 1 | SPD: 190 | PTS: 140</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AA6600"></span><span class="enemy-name">Hornet Unit</span><span class="enemy-stats">HP: 2 | SPD: 170 | PTS: 200</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A5A6A"></span><span class="enemy-name">Falcon Mk2</span><span class="enemy-stats">HP: 2 | SPD: 185 | PTS: 220</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A3A3A"></span><span class="enemy-name">Vulture Bot</span><span class="enemy-stats">HP: 1 | SPD: 160 | PTS: 165</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A4A6A"></span><span class="enemy-name">Osprey Drone</span><span class="enemy-stats">HP: 2 | SPD: 150 | PTS: 195</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A3A2A"></span><span class="enemy-name">Raptor Unit</span><span class="enemy-stats">HP: 3 | SPD: 145 | PTS: 260</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A2A3A"></span><span class="enemy-name">Condor Mk3</span><span class="enemy-stats">HP: 3 | SPD: 140 | PTS: 280</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A1A1A"></span><span class="enemy-name">Devastator</span><span class="enemy-stats">HP: 8 | SPD: 22 | PTS: 550</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A2A1A"></span><span class="enemy-name">Annihilator</span><span class="enemy-stats">HP: 7 | SPD: 28 | PTS: 500</span><span class="enemy-tag">Enraged</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A1A2A"></span><span class="enemy-name">Obliterator</span><span class="enemy-stats">HP: 9 | SPD: 18 | PTS: 620</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A3A1A"></span><span class="enemy-name">Decimator</span><span class="enemy-stats">HP: 6 | SPD: 35 | PTS: 450</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A1A1A"></span><span class="enemy-name">Terminator Bot</span><span class="enemy-stats">HP: 10 | SPD: 20 | PTS: 680</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A3A2A"></span><span class="enemy-name">Destroyer Mk2</span><span class="enemy-stats">HP: 7 | SPD: 30 | PTS: 520</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A1A2A"></span><span class="enemy-name">Ravager Unit</span><span class="enemy-stats">HP: 5 | SPD: 40 | PTS: 420</span><span class="enemy-tag">Enraged</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A2A2A"></span><span class="enemy-name">Crusher Bot</span><span class="enemy-stats">HP: 8 | SPD: 25 | PTS: 560</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A1A2A"></span><span class="enemy-name">Phantom Unit</span><span class="enemy-stats">HP: 1 | SPD: 175 | PTS: 230</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#0A0A1A"></span><span class="enemy-name">Ghost Protocol</span><span class="enemy-stats">HP: 2 | SPD: 165 | PTS: 270</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#0A0A0A"></span><span class="enemy-name">Shadow Drone</span><span class="enemy-stats">HP: 1 | SPD: 185 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A3A4A"></span><span class="enemy-name">Mirage Bot</span><span class="enemy-stats">HP: 2 | SPD: 155 | PTS: 240</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A2A2A"></span><span class="enemy-name">Cloak Unit</span><span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 210</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A1A3A"></span><span class="enemy-name">Wraith Drone</span><span class="enemy-stats">HP: 2 | SPD: 160 | PTS: 250</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A1A1A"></span><span class="enemy-name">Specter Bot</span><span class="enemy-stats">HP: 1 | SPD: 180 | PTS: 220</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A2A1A"></span><span class="enemy-name">Infiltrator</span><span class="enemy-stats">HP: 3 | SPD: 145 | PTS: 310</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#FFFFFF"></span><span class="enemy-name">Medic Bot</span><span class="enemy-stats">HP: 2 | SPD: 60 | PTS: 180</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A5A8A"></span><span class="enemy-name">Shield Drone</span><span class="enemy-stats">HP: 3 | SPD: 50 | PTS: 250</span><span class="enemy-tag">Shield</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A8A3A"></span><span class="enemy-name">Repair Unit</span><span class="enemy-stats">HP: 2 | SPD: 55 | PTS: 200</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AA5A00"></span><span class="enemy-name">Boost Bot</span><span class="enemy-stats">HP: 1 | SPD: 100 | PTS: 160</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#AAAA33"></span><span class="enemy-name">Beacon Drone</span><span class="enemy-stats">HP: 1 | SPD: 75 | PTS: 130</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#336699"></span><span class="enemy-name">Relay Unit</span><span class="enemy-stats">HP: 2 | SPD: 65 | PTS: 190</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#555588"></span><span class="enemy-name">Tether Bot</span><span class="enemy-stats">HP: 2 | SPD: 70 | PTS: 210</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#668833"></span><span class="enemy-name">Supply Drone</span><span class="enemy-stats">HP: 1 | SPD: 80 | PTS: 145</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A3A3A"></span><span class="enemy-name">Mech Spider</span><span class="enemy-stats">HP: 3 | SPD: 90 | PTS: 275</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A3A1A"></span><span class="enemy-name">Cyber Scorpion</span><span class="enemy-stats">HP: 4 | SPD: 65 | PTS: 340</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A6A2A"></span><span class="enemy-name">Robo Mantis</span><span class="enemy-stats">HP: 2 | SPD: 130 | PTS: 250</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#8A8A8A"></span><span class="enemy-name">Chrome Beetle</span><span class="enemy-stats">HP: 5 | SPD: 30 | PTS: 320</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A4A4A"></span><span class="enemy-name">Steel Centipede</span><span class="enemy-stats">HP: 2 | SPD: 110 | PTS: 220</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#6A6A2A"></span><span class="enemy-name">Iron Wasp</span><span class="enemy-stats">HP: 1 | SPD: 175 | PTS: 185</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A5A6A"></span><span class="enemy-name">Titanium Ant</span><span class="enemy-stats">HP: 1 | SPD: 95 | PTS: 85</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A4A5A"></span><span class="enemy-name">Alloy Shark</span><span class="enemy-stats">HP: 4 | SPD: 80 | PTS: 350</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A1A5A"></span><span class="enemy-name">Quantum Bot</span><span class="enemy-stats">HP: 2 | SPD: 155 | PTS: 280</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#0A0A0A"></span><span class="enemy-name">Singularity</span><span class="enemy-stats">HP: 5 | SPD: 25 | PTS: 450</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A3A6A"></span><span class="enemy-name">Paradox Unit</span><span class="enemy-stats">HP: 2 | SPD: 140 | PTS: 260</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A5A5A"></span><span class="enemy-name">Flux Bot</span><span class="enemy-stats">HP: 1 | SPD: 170 | PTS: 220</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#4A3A3A"></span><span class="enemy-name">Entropy Drone</span><span class="enemy-stats">HP: 2 | SPD: 85 | PTS: 200</span><span class="enemy-tag">Explodes</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A2A5A"></span><span class="enemy-name">Resonance Bot</span><span class="enemy-stats">HP: 3 | SPD: 60 | PTS: 300</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A1A4A"></span><span class="enemy-name">Anomaly Unit</span><span class="enemy-stats">HP: 3 | SPD: 100 | PTS: 320</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A3A5A"></span><span class="enemy-name">Tesseract</span><span class="enemy-stats">HP: 4 | SPD: 45 | PTS: 380</span><span class="enemy-tag">Shield</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A2A3A"></span><span class="enemy-name">Prime Sentinel</span><span class="enemy-stats">HP: 6 | SPD: 50 | PTS: 420</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A1A1A"></span><span class="enemy-name">Arch Enforcer</span><span class="enemy-stats">HP: 7 | SPD: 40 | PTS: 480</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A1A3A"></span><span class="enemy-name">Grand Executor</span><span class="enemy-stats">HP: 5 | SPD: 55 | PTS: 400</span><span class="enemy-tag">Enraged</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#0A1A2A"></span><span class="enemy-name">Supreme Commander</span><span class="enemy-stats">HP: 8 | SPD: 35 | PTS: 550</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#5A2A0A"></span><span class="enemy-name">Alpha Strike</span><span class="enemy-stats">HP: 4 | SPD: 75 | PTS: 360</span><span class="enemy-tag">Enraged</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#0A0A1A"></span><span class="enemy-name">Omega Protocol</span><span class="enemy-stats">HP: 9 | SPD: 30 | PTS: 620</span><span class="enemy-tag">Armored</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#2A3A1A"></span><span class="enemy-name">Delta Force Bot</span><span class="enemy-stats">HP: 5 | SPD: 65 | PTS: 390</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#3A2A4A"></span><span class="enemy-name">Sigma Unit</span><span class="enemy-stats">HP: 6 | SPD: 48 | PTS: 430</span><span class="enemy-tag">Shield</span></div>
+                <div class="enemy-card"><span class="enemy-swatch" style="background:#1A3A2A"></span><span class="enemy-name">Lambda Core</span><span class="enemy-stats">HP: 7 | SPD: 38 | PTS: 500</span><span class="enemy-tag">Explodes</span></div>
+            </div>
+            </div>
+
+            <div class="bestiary-category bosses-cyborg">
+                <div class="bestiary-header">
+                    <span class="bestiary-header-icon">&#x1F916;&#x1F451;</span>
+                    <span class="bestiary-header-title cyborg-boss-title">Cyborg Bosses</span>
+                    <span class="bestiary-header-count">10 Bosses</span>
+                </div>
+                <div class="bestiary-section">
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#2A3A4A"></span><span class="enemy-name">Mech Walker</span><span class="enemy-stats">HP: 25+ | Ability: Stomp</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#334455"></span><span class="enemy-name">Drone Lord</span><span class="enemy-stats">HP: 25+ | Ability: Summon</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#3A3A3A"></span><span class="enemy-name">Siege Tank</span><span class="enemy-stats">HP: 25+ | Ability: Shield</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#1A2A3A"></span><span class="enemy-name">Plasma Core</span><span class="enemy-stats">HP: 25+ | Ability: Charge</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#2A2A3A"></span><span class="enemy-name">EMP Master</span><span class="enemy-stats">HP: 25+ | Ability: Stomp</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#2A3A2A"></span><span class="enemy-name">Nanite Hive</span><span class="enemy-stats">HP: 25+ | Ability: Regenerate</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#4A3A2A"></span><span class="enemy-name">War Machine</span><span class="enemy-stats">HP: 25+ | Ability: Enrage</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#3A1A3A"></span><span class="enemy-name">Laser Core</span><span class="enemy-stats">HP: 25+ | Ability: Charge</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#2A2A4A"></span><span class="enemy-name">Thunder Mech</span><span class="enemy-stats">HP: 25+ | Ability: Stomp</span><span class="enemy-tag">BOSS</span></div>
+                    <div class="enemy-card boss-card"><span class="enemy-swatch" style="background:#1A1A1A"></span><span class="enemy-name">Omega Unit</span><span class="enemy-stats">HP: 25+ | Ability: Enrage</span><span class="enemy-tag">BOSS</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/constants.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/zombies.js"></script>
+    <script src="js/cyborgs.js"></script>
+    <script src="js/guns.js"></script>
+    <script src="js/bike.js"></script>
+    <script src="js/car.js"></script>
+    <script src="js/tricks.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

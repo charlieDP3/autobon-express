@@ -1,0 +1,1392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1c1c2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #e0e0e0;
+}
+
+#gameCanvas {
+    border: 2px solid #3a3a50;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), 0 0 80px rgba(30, 30, 60, 0.3);
+}
+
+/* ─── Overlay ─── */
+
+#startOverlay {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-align: center;
+    max-width: 900px;
+    padding: 24px 20px;
+    max-height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #3a3a50 transparent;
+    background: rgba(15, 15, 30, 0.92);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Webkit scrollbar styling */
+#startOverlay::-webkit-scrollbar {
+    width: 6px;
+}
+
+#startOverlay::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#startOverlay::-webkit-scrollbar-thumb {
+    background: #3a3a50;
+    border-radius: 3px;
+}
+
+#startOverlay::-webkit-scrollbar-thumb:hover {
+    background: #50506a;
+}
+
+#startOverlay h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FF4444 50%, #FF8866 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(255, 51, 51, 0.6));
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+.controls-hint {
+    font-size: 0.92rem;
+    opacity: 0.75;
+    line-height: 1.7;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+}
+
+/* ─── Tab Bar ─── */
+
+.tab-bar {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px 12px 0 0;
+    padding: 4px 4px 0 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tab-btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background: transparent;
+    color: #999;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    position: relative;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ddd;
+}
+
+.tab-btn.active {
+    background: rgba(102, 204, 51, 0.12);
+    color: #FFFFFF;
+    border-bottom: 2px solid #66CC33;
+    box-shadow: 0 2px 12px rgba(102, 204, 51, 0.15);
+    text-shadow: 0 0 8px rgba(102, 204, 51, 0.3);
+}
+
+/* ─── Tab Panels ─── */
+
+.tab-panel {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    animation: fadeIn 0.25s ease;
+}
+
+.tab-panel.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Section Labels ─── */
+
+.section-label {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    opacity: 0.65;
+    margin-top: 8px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Bike Selection ─── */
+
+.bike-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 900px;
+}
+
+.bike-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid #4a4a60;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 95px;
+    backdrop-filter: blur(4px);
+}
+
+.bike-btn:hover {
+    transform: scale(1.05);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.bike-btn.selected {
+    border-color: #66CC33;
+    background: linear-gradient(180deg, rgba(102, 204, 51, 0.15) 0%, rgba(102, 204, 51, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(102, 204, 51, 0.3), 0 0 6px rgba(102, 204, 51, 0.15);
+}
+
+.bike-swatch {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bike-btn.selected .bike-swatch {
+    border-color: rgba(102, 204, 51, 0.6);
+    box-shadow: 0 0 10px rgba(102, 204, 51, 0.3), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.bike-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.bike-stat {
+    font-size: 0.73rem;
+    color: #FFAA00;
+    font-weight: 700;
+    background: rgba(255, 170, 0, 0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+}
+
+.bike-desc {
+    font-size: 0.72rem;
+    opacity: 0.6;
+    line-height: 1.3;
+}
+
+/* ─── Car Selection ─── */
+
+.car-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 900px;
+}
+
+.car-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid #4a4a60;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 95px;
+    backdrop-filter: blur(4px);
+}
+
+.car-btn:hover {
+    transform: scale(1.05);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.car-btn.selected {
+    border-color: #33AAFF;
+    background: linear-gradient(180deg, rgba(51, 170, 255, 0.15) 0%, rgba(51, 170, 255, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(51, 170, 255, 0.3), 0 0 6px rgba(51, 170, 255, 0.15);
+}
+
+/* Car quick play button */
+.car-play-btn {
+    padding: 9px 26px;
+    border: 1px solid #33AAFF;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(51, 170, 255, 0.2) 0%, rgba(51, 170, 255, 0.1) 100%);
+    color: #33AAFF;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 6px;
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.5px;
+}
+
+.car-play-btn:hover {
+    background: linear-gradient(180deg, rgba(51, 170, 255, 0.35) 0%, rgba(51, 170, 255, 0.2) 100%);
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(51, 170, 255, 0.25);
+}
+
+/* ─── Gun Selection ─── */
+
+.gun-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 900px;
+}
+
+.gun-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid #4a4a60;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 95px;
+    backdrop-filter: blur(4px);
+}
+
+.gun-btn:hover {
+    transform: scale(1.05);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.gun-btn.selected {
+    border-color: #AAAAAA;
+    background: linear-gradient(180deg, rgba(170, 170, 170, 0.14) 0%, rgba(170, 170, 170, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(170, 170, 170, 0.25), 0 0 6px rgba(170, 170, 170, 0.12);
+}
+
+.gun-swatch {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gun-btn.selected .gun-swatch {
+    border-color: rgba(170, 170, 170, 0.6);
+    box-shadow: 0 0 10px rgba(170, 170, 170, 0.3), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.gun-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.gun-stat {
+    font-size: 0.73rem;
+    color: #FF6644;
+    font-weight: 700;
+    background: rgba(255, 102, 68, 0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+}
+
+.gun-dmg {
+    font-size: 0.68rem;
+    color: #FF8844;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(255, 100, 50, 0.18) 0%, rgba(255, 140, 60, 0.12) 100%);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 100, 50, 0.2);
+    letter-spacing: 0.3px;
+    display: inline-block;
+    text-shadow: 0 0 6px rgba(255, 100, 50, 0.3);
+}
+
+.gun-desc {
+    font-size: 0.72rem;
+    opacity: 0.6;
+    line-height: 1.3;
+}
+
+/* ─── Time of Day Selection ─── */
+
+.time-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.time-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 18px;
+    border: 1px solid #3a3a50;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 80px;
+    backdrop-filter: blur(4px);
+}
+
+.time-btn:hover {
+    transform: scale(1.08);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.time-btn.selected {
+    border-color: #FFD700;
+    background: linear-gradient(180deg, rgba(255, 215, 0, 0.14) 0%, rgba(255, 215, 0, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.3), 0 0 6px rgba(255, 215, 0, 0.15);
+}
+
+.time-icon {
+    font-size: 1.5rem;
+}
+
+.time-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* ─── Map Selection ─── */
+
+.map-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.map-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border: 2px solid #4a4a60;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 120px;
+    backdrop-filter: blur(4px);
+}
+
+.map-btn:hover {
+    transform: scale(1.07);
+    border-color: #66CC33;
+    background: linear-gradient(180deg, rgba(102, 204, 51, 0.12) 0%, rgba(102, 204, 51, 0.04) 100%);
+    box-shadow: 0 4px 24px rgba(102, 204, 51, 0.25);
+}
+
+.map-btn:active {
+    transform: scale(1.02);
+}
+
+.map-icon {
+    font-size: 1.7rem;
+}
+
+.map-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.map-desc {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    line-height: 1.3;
+}
+
+#startOverlay.hidden {
+    display: none;
+}
+
+/* ─── Menu Button (Gameplay) ─── */
+
+#menuBtn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 8px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(20, 20, 35, 0.85);
+    color: white;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    z-index: 10;
+    backdrop-filter: blur(6px);
+    letter-spacing: 0.5px;
+}
+
+#menuBtn:hover {
+    background: rgba(20, 20, 35, 0.9);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+#menuBtn.hidden {
+    display: none;
+}
+
+/* ─── Color Palette ─── */
+
+.color-palette {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    max-width: 500px;
+}
+
+.color-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.color-swatch:hover {
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.color-swatch.selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.15);
+}
+
+/* ─── Mute Button ─── */
+
+.mute-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 5px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: rgba(20, 20, 35, 0.65);
+    color: #999;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    z-index: 10;
+    backdrop-filter: blur(6px);
+}
+
+.mute-btn:hover {
+    background: rgba(20, 20, 35, 0.85);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #FFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.mute-btn.muted {
+    color: #FF4444;
+    border-color: rgba(255, 68, 68, 0.3);
+}
+
+/* ─── Style Selection (Helmets) ─── */
+
+.style-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 700px;
+}
+
+.helmet-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid #3a3a50;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 100px;
+    backdrop-filter: blur(4px);
+}
+
+.helmet-btn:hover {
+    transform: scale(1.05);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.helmet-btn.selected {
+    border-color: #FF8800;
+    background: linear-gradient(180deg, rgba(255, 136, 0, 0.15) 0%, rgba(255, 136, 0, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(255, 136, 0, 0.3), 0 0 6px rgba(255, 136, 0, 0.15);
+}
+
+.style-icon {
+    font-size: 1.5rem;
+}
+
+.style-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.style-desc {
+    font-size: 0.65rem;
+    opacity: 0.6;
+    line-height: 1.3;
+}
+
+/* ─── Suit & Glove Swatches ─── */
+
+.suit-swatch,
+.glove-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.suit-swatch:hover,
+.glove-swatch:hover {
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.suit-swatch.selected,
+.glove-swatch.selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.15);
+}
+
+/* ─── Fullscreen Button ─── */
+
+.fullscreen-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: rgba(20, 20, 35, 0.65);
+    color: #999;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    z-index: 10;
+    backdrop-filter: blur(6px);
+}
+
+.fullscreen-btn:hover {
+    background: rgba(20, 20, 35, 0.85);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #FFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Fullscreen Mode ─── */
+
+:fullscreen #gameCanvas,
+:-webkit-full-screen #gameCanvas {
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+}
+
+::backdrop {
+    background: #111120;
+}
+
+/* ─── Difficulty Selector ─── */
+
+.diff-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.diff-btn {
+    padding: 7px 16px;
+    border: 1px solid #3a3a50;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    color: white;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    backdrop-filter: blur(4px);
+}
+
+.diff-btn:hover {
+    transform: scale(1.08);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.diff-btn.selected {
+    border-color: currentColor;
+    box-shadow: 0 0 14px currentColor, 0 0 4px currentColor;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Tire & Rim Buttons ─── */
+
+.tire-select,
+.rim-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 700px;
+}
+
+.tire-btn,
+.rim-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid #3a3a50;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 100px;
+    backdrop-filter: blur(4px);
+}
+
+.tire-btn:hover,
+.rim-btn:hover {
+    transform: scale(1.05);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.tire-btn.selected {
+    border-color: #66CC33;
+    background: linear-gradient(180deg, rgba(102, 204, 51, 0.15) 0%, rgba(102, 204, 51, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(102, 204, 51, 0.3), 0 0 6px rgba(102, 204, 51, 0.15);
+}
+
+.rim-btn.selected {
+    border-color: #CCAA00;
+    background: linear-gradient(180deg, rgba(204, 170, 0, 0.15) 0%, rgba(204, 170, 0, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(204, 170, 0, 0.3), 0 0 6px rgba(204, 170, 0, 0.15);
+}
+
+/* ─── Rim Color Swatches ─── */
+
+.rim-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.rim-swatch:hover {
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.rim-swatch.selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.15);
+}
+
+/* ─── Accent Color Swatches ─── */
+
+.accent-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.accent-swatch:hover {
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.accent-swatch.selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.15);
+}
+
+/* ─── Fork Color Swatches ─── */
+
+.fork-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.fork-swatch:hover {
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.fork-swatch.selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.15);
+}
+
+/* ─── Secondary Frame Color Swatches ─── */
+
+.secondary-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.secondary-swatch:hover {
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.secondary-swatch.selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.15);
+}
+
+/* ─── Weather Selection ─── */
+
+.weather-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.weather-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 18px;
+    border: 1px solid #3a3a50;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 80px;
+    backdrop-filter: blur(4px);
+}
+
+.weather-btn:hover {
+    transform: scale(1.08);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.weather-btn.selected {
+    border-color: #44AAFF;
+    background: linear-gradient(180deg, rgba(68, 170, 255, 0.14) 0%, rgba(68, 170, 255, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(68, 170, 255, 0.3), 0 0 6px rgba(68, 170, 255, 0.15);
+}
+
+/* ─── Character Build Buttons ─── */
+
+.build-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 500px;
+}
+
+.build-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid #3a3a50;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 90px;
+    backdrop-filter: blur(4px);
+}
+
+.build-btn:hover {
+    transform: scale(1.05);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.build-btn.selected {
+    border-color: #FF8800;
+    background: linear-gradient(180deg, rgba(255, 136, 0, 0.15) 0%, rgba(255, 136, 0, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(255, 136, 0, 0.3), 0 0 6px rgba(255, 136, 0, 0.15);
+}
+
+/* ─── Skin Color Swatches ─── */
+
+.skin-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.skin-swatch:hover {
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.skin-swatch.selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.3);
+    transform: scale(1.15);
+}
+
+/* ─── Hair Style Buttons ─── */
+
+.hair-select {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 500px;
+}
+
+.hair-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    border: 1px solid #3a3a50;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    min-width: 80px;
+    backdrop-filter: blur(4px);
+}
+
+.hair-btn:hover {
+    transform: scale(1.05);
+    border-color: #6a6a80;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.hair-btn.selected {
+    border-color: #CC66FF;
+    background: linear-gradient(180deg, rgba(204, 102, 255, 0.15) 0%, rgba(204, 102, 255, 0.05) 100%);
+    box-shadow: 0 0 18px rgba(204, 102, 255, 0.3), 0 0 6px rgba(204, 102, 255, 0.15);
+}
+
+/* Bestiary section */
+.bestiary-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 900px;
+}
+
+.enemy-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    color: white;
+    min-width: 180px;
+    backdrop-filter: blur(4px);
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.enemy-card:hover {
+    border-color: #888;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.enemy-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.enemy-name {
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.enemy-stats {
+    font-size: 0.65rem;
+    opacity: 0.65;
+    white-space: nowrap;
+}
+
+.enemy-tag {
+    font-size: 0.6rem;
+    font-weight: bold;
+    color: #FF6600;
+    background: rgba(255, 102, 0, 0.15);
+    border: 1px solid rgba(255, 102, 0, 0.3);
+    border-radius: 4px;
+    padding: 1px 5px;
+    white-space: nowrap;
+}
+
+/* ─── Bestiary Category Headers ─── */
+
+.bestiary-category {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bestiary-category.zombies {
+    background: linear-gradient(180deg, rgba(90, 122, 74, 0.12) 0%, rgba(90, 122, 74, 0.03) 100%);
+    border-color: rgba(90, 122, 74, 0.25);
+}
+
+.bestiary-category.cyborgs {
+    background: linear-gradient(180deg, rgba(0, 102, 153, 0.12) 0%, rgba(0, 102, 153, 0.03) 100%);
+    border-color: rgba(0, 102, 153, 0.25);
+}
+
+.bestiary-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bestiary-header-icon {
+    font-size: 1.4rem;
+}
+
+.bestiary-header-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.bestiary-header-title.zombie-title {
+    color: #88BB66;
+    text-shadow: 0 0 10px rgba(136, 187, 102, 0.3);
+}
+
+.bestiary-header-title.cyborg-title {
+    color: #44AADD;
+    text-shadow: 0 0 10px rgba(68, 170, 221, 0.3);
+}
+
+.bestiary-header-title.cyborg-boss-title {
+    color: #FF6644;
+    text-shadow: 0 0 10px rgba(255, 102, 68, 0.3);
+}
+
+.bestiary-header-count {
+    font-size: 0.72rem;
+    color: #888;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+/* ============ MOBILE TOUCH CONTROLS ============ */
+
+#touchControls {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    pointer-events: none;
+    padding: 6px 8px 10px;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#touchControls.active {
+    display: flex;
+}
+
+.touch-tricks-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    pointer-events: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 4px;
+}
+
+.touch-tricks-row::-webkit-scrollbar {
+    display: none;
+}
+
+.touch-main-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.touch-left, .touch-right {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    pointer-events: auto;
+}
+
+.touch-right {
+    gap: 8px;
+}
+
+.touch-rotate {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.touch-btn {
+    min-width: 64px;
+    min-height: 64px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    background: rgba(30, 30, 50, 0.65);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    cursor: pointer;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: background 0.08s, border-color 0.08s, transform 0.08s;
+}
+
+.touch-btn span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+.touch-btn:active,
+.touch-btn.pressed {
+    background: rgba(80, 120, 255, 0.5);
+    border-color: rgba(120, 160, 255, 0.7);
+    transform: scale(0.93);
+}
+
+.touch-gas {
+    min-width: 72px;
+    min-height: 72px;
+    background: rgba(30, 80, 30, 0.6);
+    border-color: rgba(80, 200, 80, 0.35);
+}
+.touch-gas:active, .touch-gas.pressed {
+    background: rgba(50, 160, 50, 0.6);
+    border-color: rgba(80, 220, 80, 0.7);
+}
+
+.touch-brake {
+    min-width: 72px;
+    min-height: 72px;
+    background: rgba(80, 30, 30, 0.6);
+    border-color: rgba(200, 80, 80, 0.35);
+}
+.touch-brake:active, .touch-brake.pressed {
+    background: rgba(160, 50, 50, 0.6);
+    border-color: rgba(220, 80, 80, 0.7);
+}
+
+.touch-jump {
+    min-width: 68px;
+    min-height: 68px;
+    background: rgba(30, 50, 100, 0.6);
+    border-color: rgba(80, 130, 255, 0.35);
+}
+.touch-jump:active, .touch-jump.pressed {
+    background: rgba(50, 80, 200, 0.6);
+    border-color: rgba(100, 160, 255, 0.7);
+}
+
+.touch-tilt-up, .touch-tilt-down {
+    min-width: 50px;
+    min-height: 44px;
+    font-size: 18px;
+}
+
+.touch-shoot {
+    min-width: 58px;
+    min-height: 58px;
+    background: rgba(100, 50, 10, 0.6);
+    border-color: rgba(255, 150, 50, 0.35);
+}
+.touch-shoot:active, .touch-shoot.pressed {
+    background: rgba(180, 80, 20, 0.6);
+    border-color: rgba(255, 180, 80, 0.7);
+}
+
+.touch-trick {
+    min-width: 46px;
+    min-height: 42px;
+    padding: 3px 2px;
+    font-size: 10px;
+    background: rgba(80, 40, 120, 0.55);
+    border-color: rgba(180, 100, 255, 0.3);
+    border-width: 1.5px;
+    border-radius: 10px;
+}
+
+.touch-trick span {
+    font-size: 8px;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+    margin-top: 0;
+}
+
+.touch-trick:active, .touch-trick.pressed {
+    background: rgba(140, 80, 220, 0.7);
+    border-color: rgba(200, 140, 255, 0.8);
+    transform: scale(0.9);
+}
+
+.touch-center {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    pointer-events: auto;
+}
+
+.touch-honk {
+    min-width: 52px;
+    min-height: 52px;
+    font-size: 16px;
+    background: rgba(100, 90, 20, 0.55);
+    border-color: rgba(220, 200, 60, 0.3);
+}
+
+.touch-honk:active, .touch-honk.pressed {
+    background: rgba(180, 160, 30, 0.6);
+    border-color: rgba(240, 220, 80, 0.7);
+}
+
+.touch-restart {
+    min-width: 52px;
+    min-height: 52px;
+    font-size: 16px;
+    background: rgba(60, 60, 80, 0.55);
+    border-color: rgba(150, 150, 180, 0.3);
+}
+
+.touch-restart:active, .touch-restart.pressed {
+    background: rgba(100, 100, 140, 0.6);
+    border-color: rgba(180, 180, 220, 0.7);
+}
+
+/* Mobile-specific layout */
+@media (pointer: coarse), (max-width: 1024px) {
+    #gameCanvas {
+        width: 100vw;
+        height: auto;
+        border-radius: 0;
+        border: none;
+    }
+
+    #touchControls.active {
+        display: flex;
+    }
+
+    .controls-hint {
+        display: none;
+    }
+}
